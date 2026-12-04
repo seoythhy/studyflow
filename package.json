@@ -1,0 +1,40 @@
+{
+ "name": "studyflow",
+ "version": "1.0.0",
+ "description": "StudyFlow 공부 체크리스트",
+ "author": "StudyFlow",
+ "main": "main.js",
+ "scripts": {
+  "start": "electron .",
+  "dist": "electron-builder --win --publish never"
+ },
+ "devDependencies": {
+  "electron": "^33.0.0",
+  "electron-builder": "^25.0.0"
+ },
+ "build": {
+  "appId": "com.studyflow.app",
+  "productName": "StudyFlow",
+  "files": [
+   "index.html",
+   "firebase-config.js",
+   "main.js",
+   "icon-512.png",
+   "icon-192.png",
+   "icon.ico",
+   "logo.svg",
+   "manifest.webmanifest",
+   "sw.js"
+  ],
+  "win": {
+   "target": "nsis",
+   "icon": "icon.ico"
+  },
+  "nsis": {
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true
+  },
+  "artifactName": "StudyFlow-Setup.exe"
+ }
+}
