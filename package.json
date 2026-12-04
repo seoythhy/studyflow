@@ -1,8 +1,8 @@
 {
- "name": "studyflow",
+ "name": "studyon",
  "version": "1.0.0",
- "description": "StudyFlow 공부 체크리스트",
- "author": "StudyFlow",
+ "description": "StudyOn 공부 체크리스트",
+ "author": "StudyOn",
  "main": "main.js",
  "scripts": {
   "start": "electron .",
@@ -13,8 +13,8 @@
   "electron-builder": "^25.0.0"
  },
  "build": {
-  "appId": "com.studyflow.app",
-  "productName": "StudyFlow",
+  "appId": "com.studyon.app",
+  "productName": "StudyOn",
   "files": [
    "index.html",
    "firebase-config.js",
@@ -28,13 +28,21 @@
   ],
   "win": {
    "target": "nsis",
-   "icon": "icon.ico"
+   "icon": "build/icon.ico"
   },
   "nsis": {
    "oneClick": false,
    "allowToChangeInstallationDirectory": true,
-   "createDesktopShortcut": true
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "shortcutName": "StudyOn",
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico",
+   "installerHeaderIcon": "build/icon.ico"
   },
-  "artifactName": "StudyFlow-Setup.exe"
+  "artifactName": "StudyOn-Setup.exe",
+  "directories": {
+   "buildResources": "build"
+  }
  }
 }

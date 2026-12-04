@@ -1,4 +1,5 @@
-const {app,BrowserWindow,Menu,shell,session}=require("electron");
+const {app,BrowserWindow,Menu,shell,session,nativeImage}=require("electron");
+app.setAppUserModelId("com.studyon.app");
 const http=require("http"),fs=require("fs"),path=require("path");
 const MIME={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon",".webmanifest":"application/manifest+json"};
 const PORT=47321;let url="";
@@ -19,7 +20,7 @@ function serve(){
 function create(){
  const ua=session.defaultSession.getUserAgent().replace(/\sElectron\/\S+/,"").replace(/\sstudyflow\/\S+/i,"");
  session.defaultSession.setUserAgent(ua);
- const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyFlow",backgroundColor:"#f5f7fb",icon:path.join(__dirname,"icon-512.png"),webPreferences:{contextIsolation:true}});
+ const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true}});
  Menu.setApplicationMenu(null);w.loadURL(url);
  w.webContents.setWindowOpenHandler(({url:u})=>{
   if(/accounts\.google\.com|firebaseapp\.com|googleapis\.com/.test(u))return{action:"allow",overrideBrowserWindowOptions:{width:520,height:700,autoHideMenuBar:true,parent:w}};
