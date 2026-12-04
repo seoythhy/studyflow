@@ -1,0 +1,34 @@
+const {app,BrowserWindow,Menu,shell,session}=require("electron");
+const http=require("http"),fs=require("fs"),path=require("path");
+const MIME={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon",".webmanifest":"application/manifest+json"};
+const PORT=47321;let url="";
+// 로그인(Firebase)은 file:// 에서 동작하지 않아서, 앱 안에서 localhost 서버로 화면을 띄워요.
+function serve(){
+ return new Promise(res=>{
+  const srv=http.createServer((req,r)=>{
+   let f=decodeURIComponent(req.url.split("?")[0]);if(f==="/")f="/index.html";
+   const p=path.join(__dirname,path.normalize(f));
+   if(!p.startsWith(__dirname)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);r.end();return}
+   r.writeHead(200,{"Content-Type":MIME[path.extname(p)]||"application/octet-stream"});fs.createReadStream(p).pipe(r);
+  });
+  const ok=()=>{url="http://localhost:"+srv.address().port+"/";res()};
+  srv.once("error",()=>srv.listen(0,"127.0.0.1",ok));
+  srv.listen(PORT,"127.0.0.1",ok);
+ });
+}
+function create(){
+ const ua=session.defaultSession.getUserAgent().replace(/\sElectron\/\S+/,"").replace(/\sstudyflow\/\S+/i,"");
+ session.defaultSession.setUserAgent(ua);
+ const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyFlow",backgroundColor:"#f5f7fb",icon:path.join(__dirname,"icon-512.png"),webPreferences:{contextIsolation:true}});
+ Menu.setApplicationMenu(null);w.loadURL(url);
+ w.webContents.setWindowOpenHandler(({url:u})=>{
+  if(/accounts\.google\.com|firebaseapp\.com|googleapis\.com/.test(u))return{action:"allow",overrideBrowserWindowOptions:{width:520,height:700,autoHideMenuBar:true,parent:w}};
+  shell.openExternal(u);return{action:"deny"};
+ });
+}
+if(!app.requestSingleInstanceLock())app.quit();
+else{
+ app.on("second-instance",()=>{const w=BrowserWindow.getAllWindows()[0];if(w){if(w.isMinimized())w.restore();w.focus()}});
+ app.whenReady().then(async()=>{await serve();create();app.on("activate",()=>{if(!BrowserWindow.getAllWindows().length)create()})});
+ app.on("window-all-closed",()=>{if(process.platform!=="darwin")app.quit()});
+}
