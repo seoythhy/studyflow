@@ -1,4 +1,5 @@
-const {app,BrowserWindow,Menu,shell,session,nativeImage}=require("electron");
+const {app,BrowserWindow,Menu,shell,session,nativeImage,ipcMain}=require("electron");
+const {autoUpdater}=require("electron-updater");
 app.setAppUserModelId("com.studyon.app");
 const http=require("http"),fs=require("fs"),path=require("path");
 const MIME={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon",".webmanifest":"application/manifest+json"};
@@ -20,16 +21,27 @@ function serve(){
 function create(){
  const ua=session.defaultSession.getUserAgent().replace(/\sElectron\/\S+/,"").replace(/\sstudyflow\/\S+/i,"");
  session.defaultSession.setUserAgent(ua);
- const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true,autoplayPolicy:"no-user-gesture-required"}});
+ const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true,autoplayPolicy:"no-user-gesture-required",preload:path.join(__dirname,"preload.js")}});
  Menu.setApplicationMenu(null);w.loadURL(url);
  w.webContents.setWindowOpenHandler(({url:u})=>{
   if(/accounts\.google\.com|firebaseapp\.com|googleapis\.com/.test(u))return{action:"allow",overrideBrowserWindowOptions:{width:520,height:700,autoHideMenuBar:true,parent:w}};
   shell.openExternal(u);return{action:"deny"};
  });
 }
+
+// ===== 자동 업데이트 (GitHub Releases) =====
+const send=(c,d)=>BrowserWindow.getAllWindows().forEach(w=>w.webContents.send(c,d));
+autoUpdater.autoDownload=true;autoUpdater.autoInstallOnAppQuit=true;
+autoUpdater.on("update-available",i=>send("upd",{s:"downloading",v:i.version}));
+autoUpdater.on("download-progress",p=>send("upd",{s:"progress",p:Math.round(p.percent)}));
+autoUpdater.on("update-downloaded",i=>send("upd",{s:"ready",v:i.version}));
+autoUpdater.on("error",()=>{});
+const checkUpd=()=>{if(app.isPackaged)autoUpdater.checkForUpdates().catch(()=>{})};
+ipcMain.on("upd-check",checkUpd);ipcMain.on("upd-install",()=>autoUpdater.quitAndInstall());
+ipcMain.handle("app-info",()=>({v:app.getVersion()}));
 if(!app.requestSingleInstanceLock())app.quit();
 else{
  app.on("second-instance",()=>{const w=BrowserWindow.getAllWindows()[0];if(w){if(w.isMinimized())w.restore();w.focus()}});
- app.whenReady().then(async()=>{await serve();create();app.on("activate",()=>{if(!BrowserWindow.getAllWindows().length)create()})});
+ app.whenReady().then(async()=>{await serve();create();checkUpd();setInterval(checkUpd,6*3600*1000);app.on("activate",()=>{if(!BrowserWindow.getAllWindows().length)create()})});
  app.on("window-all-closed",()=>{if(process.platform!=="darwin")app.quit()});
 }

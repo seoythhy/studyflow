@@ -19,6 +19,7 @@
    "index.html",
    "firebase-config.js",
    "main.js",
+   "preload.js",
    "icon-512.png",
    "icon-192.png",
    "icon.ico",
@@ -40,9 +41,20 @@
    "uninstallerIcon": "build/icon.ico",
    "installerHeaderIcon": "build/icon.ico"
   },
-  "artifactName": "StudyOn-Setup.exe",
+  "artifactName": "StudyOn-Setup-${version}.${ext}",
   "directories": {
    "buildResources": "build"
-  }
+  },
+  "publish": [
+   {
+    "provider": "github",
+    "owner": "seoythhy",
+    "repo": "studyflow",
+    "releaseType": "release"
+   }
+  ]
+ },
+ "dependencies": {
+  "electron-updater": "^6.3.0"
  }
 }
