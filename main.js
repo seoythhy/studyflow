@@ -20,7 +20,7 @@ function serve(){
 function create(){
  const ua=session.defaultSession.getUserAgent().replace(/\sElectron\/\S+/,"").replace(/\sstudyflow\/\S+/i,"");
  session.defaultSession.setUserAgent(ua);
- const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true}});
+ const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true,autoplayPolicy:"no-user-gesture-required"}});
  Menu.setApplicationMenu(null);w.loadURL(url);
  w.webContents.setWindowOpenHandler(({url:u})=>{
   if(/accounts\.google\.com|firebaseapp\.com|googleapis\.com/.test(u))return{action:"allow",overrideBrowserWindowOptions:{width:520,height:700,autoHideMenuBar:true,parent:w}};
