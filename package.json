@@ -25,7 +25,8 @@
    "icon.ico",
    "logo.svg",
    "manifest.webmanifest",
-   "sw.js"
+   "sw.js",
+   "terms.html"
   ],
   "win": {
    "target": "nsis",
