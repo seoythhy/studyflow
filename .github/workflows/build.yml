@@ -1,4 +1,4 @@
-name: Build Windows app
+name: Build apps (Windows + Android)
 on:
   workflow_dispatch:
   push:
@@ -6,7 +6,8 @@ on:
 permissions:
   contents: write
 jobs:
-  build:
+  # ───────── Windows (기존과 동일) ─────────
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,3 +34,73 @@ jobs:
         with:
           name: StudyOn-Setup
           path: dist/StudyOn-Setup-*.exe
+
+  # ───────── Android (같은 릴리스에 APK를 붙여요) ─────────
+  android:
+    needs: windows
+    runs-on: ubuntu-latest
+    env:
+      APP_VERSION: 1.2.${{ github.run_number }}
+      APP_VERSION_CODE: ${{ github.run_number }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Check signing secrets
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::GitHub Secrets 에 ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD 가 없어요. '안드로이드_설치방법.txt' 의 1단계를 확인해 주세요."
+            exit 1
+          fi
+
+      - run: npm install
+      - name: Collect web files
+        run: node scripts/build-web.js
+      - name: Create Android project
+        run: npx cap add android
+      - name: Apply StudyOn settings
+        run: node scripts/android-prepare.js
+      - name: Sync
+        run: npx cap sync android
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Sign APK
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          UNSIGNED=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          mkdir -p dist
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/studyon.keystore"
+          "$BT/zipalign" -p -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/studyon.keystore" --ks-key-alias studyon \
+            --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+            --out "dist/StudyOn-$APP_VERSION.apk" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs "dist/StudyOn-$APP_VERSION.apk"
+          cp "dist/StudyOn-$APP_VERSION.apk" dist/StudyOn.apk
+          rm -f "$RUNNER_TEMP/studyon.keystore"
+
+      - name: Upload APK to the release
+        run: gh release upload "v$APP_VERSION" "dist/StudyOn-$APP_VERSION.apk" dist/StudyOn.apk --clobber
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StudyOn-Android
+          path: dist/StudyOn-*.apk
