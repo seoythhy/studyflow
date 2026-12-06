@@ -40,7 +40,7 @@ autoUpdater.on("checking-for-update",()=>send("upd",{s:"checking"}));
 autoUpdater.on("update-not-available",()=>send("upd",{s:"none"}));
 autoUpdater.on("error",e=>{const t=String((e&&e.message)||e);send("upd",{s:"error",m:/404|Not Found|latest version|Cannot find/i.test(t)?"저장소가 공개(Public)인지, 릴리스가 있는지 확인해 주세요":t.slice(0,80)})});
 const checkUpd=()=>{if(app.isPackaged)autoUpdater.checkForUpdates().catch(()=>{})};
-ipcMain.on("fs-toggle",e=>{const w=BrowserWindow.fromWebContents(e.sender);if(w)w.setFullScreen(!w.isFullScreen())});
+ipcMain.on("fs-toggle",(e,on)=>{const w=BrowserWindow.fromWebContents(e.sender);if(w)w.setFullScreen(typeof on==="boolean"?on:!w.isFullScreen())});
 ipcMain.on("upd-check",checkUpd);ipcMain.on("upd-install",()=>autoUpdater.quitAndInstall());
 ipcMain.handle("app-info",()=>({v:app.getVersion()}));
 if(!app.requestSingleInstanceLock())app.quit();
