@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/studyon_primary</item>
+        <item name="colorPrimaryDark">@color/studyon_primary</item>
+        <item name="colorAccent">@color/studyon_primary</item>
+        <item name="android:windowBackground">@color/studyon_splash</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.NoActionBarLaunch" parent="AppTheme.NoActionBar" />
+</resources>
