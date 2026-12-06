@@ -508,6 +508,8 @@ html[data-dark] .tcell.has{background:#262c47;color:#e8ebf7}html[data-dark] .tce
 .wk{display:flex;gap:10px;align-items:flex-end;height:150px;margin-bottom:12px}.wkc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
 .wkc i{width:70%;background:linear-gradient(180deg,var(--primary2),var(--primary));border-radius:8px 8px 4px 4px;min-height:3px}.wkc b{font-size:10px}.wkc span{font-size:11px;color:var(--muted)}
 
+.nzv{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-end}.nzv input{flex:1;min-width:80px}.nzv b{min-width:42px;text-align:right;font-size:13px}
+.devpct{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:14px;display:grid;gap:8px}.dp-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.dp-r{display:flex;gap:8px;align-items:center}.dp-r button{white-space:nowrap;padding:0 14px;min-height:40px;flex:0 0 auto}.dp-r input{width:72px;min-width:0;border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:9px 10px;outline:none}
 /* ===== 모바일 개편 (폰·작은 태블릿): 아래쪽 탭바 + 더보기 시트 ===== */
 .more-btn{display:none}
 @media(max-width:900px){
@@ -643,6 +645,7 @@ if(!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey))window.FIREBASE_CONF
         <div class="section-head"><h3>오늘의 달성률</h3><span class="small">자동 저장</span></div>
         <div class="ring" id="ring"><div class="ring-content"><b id="ringText">0%</b><span>COMPLETE</span></div></div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="devpct" id="devPct" hidden><div class="dp-h"><b>달성률 수정 (개발자)</b><span id="devPctMode"></span></div><div class="dp-r"><input id="devPctIn" type="number" min="0" max="100" step="1" inputmode="numeric"><span>%</span><button class="alt" id="devPctGo" type="button">적용</button><button class="alt" id="devPctAuto" type="button">자동</button></div></div>
       </div>
       <div class="card">
         <div class="section-head"><h3>공부 기록</h3><span class="small">이번 주 · 일~토</span></div>
@@ -670,6 +673,8 @@ if(!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey))window.FIREBASE_CONF
     <label>배경 링크 (선택)<input id="pYt" placeholder="유튜브·재생목록·이미지·mp4 링크 / 비우면 사용 안 함"></label>
     <button class="morebtn" id="pMoreBtn" type="button">더보기 ▾</button>
     <div class="s2-more" id="pMore" hidden>
+      <div class="row2"><label>집중 소리<select id="pNz"></select></label><label>소리 크기 <b id="vNz"></b><input id="pNzV" type="range" min="0" max="100" step="5"></label></div>
+      <p class="small" style="margin:0 0 8px">영상 배경을 쓰면 소리는 자동으로 꺼져요</p>
       <label>저장된 배경<select id="pPl"></select></label>
       <div class="row" style="grid-template-columns:1fr auto auto"><input id="pPlN" placeholder="저장할 이름"><button class="alt" id="pPlAdd">저장</button><button class="alt" id="pPlDel">삭제</button></div>
       <div class="row2"><label>시계 표시<select id="pStyle"><option value="flip">플립</option><option value="plain">미니멀</option></select></label><label>시간제<select id="p12"><option value="0">24시간</option><option value="1">12시간</option></select></label></div>
@@ -810,10 +815,10 @@ function render(){
    <div class="task-body"><div class="task-title">${escapeHtml(t.title)}</div><div class="task-meta"><span class="tag">${escapeHtml(t.subject)}</span><span>${t.done?"완료됨":"진행 중"}</span>${t.secs>=60?`<span class="tag time">${fmtMin(t.secs)} 공부</span>`:""}</div></div>
    <button class="delete" onclick="event.stopPropagation();deleteTask(${t.id})" title="삭제" aria-label="삭제">×</button>
   </div>`).join(""):`<div class="empty">아직 공부 항목이 없습니다.<br>아래에서 첫 번째 목표를 추가해보세요.</div>`;
- const total=state.tasks.length, done=state.tasks.filter(t=>t.done).length, pct=total?Math.round(done/total*100):0;
+ const total=state.tasks.length, done=state.tasks.filter(t=>t.done).length, pct=(state.dev&&typeof state.devPct==="number")?state.devPct:(total?Math.round(done/total*100):0);
  $("#doneCount").textContent=done; $("#remainCount").textContent=total-done; $("#percent").textContent=pct+"%"; $("#ringText").textContent=pct+"%";
  $("#studyToday").textContent=fmtMin(state.study[dateKey()]||0);
- $("#progressBar").style.width=pct+"%"; $("#ring").style.setProperty("--progress",pct+"%");
+ $("#progressBar").style.width=pct+"%"; $("#ring").style.setProperty("--progress",pct+"%");devPctUi(pct);
  $("#heroText").textContent=total?`${done}개를 완료했어요. ${total-done?`남은 ${total-done}개도 차근차근 해봐요.`:"오늘 공부를 모두 완료했어요!"}`:"공부 항목을 추가해 오늘의 계획을 시작해보세요.";
  document.body.classList.toggle("chk-r",state.chk==="r");$("#devB").hidden=!state.dev;renderStreak();renderSide();save();
 }
@@ -990,7 +995,7 @@ function openStudy(){
  $("#study").classList.remove("hidden");
  document.body.style.overflow="hidden";
  $("#sDate").textContent=fmtDay(new Date())+(wxText?" · "+wxText:"");
- renderStudyTask();paint(true);lockScreen();poke();showSetup();$("#pGo").focus();
+ renderStudyTask();paint(true);lockScreen();poke();showSetup();nzSync();$("#pGo").focus();
 }
 function closeStudy(){
  drawer(false);S.min=false;$("#study").classList.remove("min");$("#sMini").classList.add("hidden");
@@ -1223,9 +1228,9 @@ function renderSide(){
  if(sc.name||nm)document.querySelector(".sidebar-bottom").innerHTML=`<strong>${escapeHtml(nm||sc.name)}</strong>${nm&&sc.name?escapeHtml(sc.name)+" · ":""}${LV[state.level]}${who?" · "+who:""}`;
  const now=new Date(),wd=(now.getDay()+6)%7,td=dateKey();
  const rows=wd<state.ttg.d?Array.from({length:state.ttg.p},(_,i)=>i+1).map(p=>[p,state.tt[wd+"-"+p]]).filter(r=>r[1]):[];
- $("#ttCard").innerHTML=`<div class="section-head"><h3>오늘 시간표</h3><button class="linkb" onclick="goView('timetable')">편집</button></div>`+(state.events.filter(e=>e.date===td&&e.color).map(e=>`<div class="srow" style="--sp:${e.color}"><span class="dot-c"></span>${escapeHtml(e.title)}</div>`).join(""))+(rows.length?rows.map(([p,v])=>`<div class="srow"><b>${p}교시</b><span>${escapeHtml(v)}</span></div>`).join(""):'<div class="empty" style="padding:12px">등록된 시간표가 없어요.</div>');
+ $("#ttCard").innerHTML=`<div class="section-head"><h3>오늘 시간표</h3><button class="linkb" onclick="goView('timetable')">편집</button></div>`+((state.ui.calEv===false?[]:state.events.filter(e=>e.date===td&&e.color)).map(e=>`<div class="srow" style="--sp:${e.color}"><span class="dot-c"></span>${escapeHtml(e.title)}</div>`).join(""))+(rows.length?rows.map(([p,v])=>`<div class="srow"><b>${p}교시</b><span>${escapeHtml(v)}</span></div>`).join(""):'<div class="empty" style="padding:12px">등록된 시간표가 없어요.</div>');
  const up=state.events.filter(e=>e.date>=td).sort((a,b)=>a.date<b.date?-1:1).slice(0,3);
- $("#ddCard").innerHTML=`<div class="section-head"><h3>D-day</h3><button class="linkb" onclick="goView('calendar')">달력</button></div>`+(up.length?up.map(e=>{const n=Math.round((new Date(e.date+"T00:00")-new Date(td+"T00:00"))/864e5);return`<div class="srow"><b>${n?"D-"+n:"D-Day"}</b><span>${escapeHtml(e.title)}</span></div>`}).join(""):'<div class="empty" style="padding:12px">달력에서 일정을 추가해 보세요.</div>');
+ $("#ddCard").innerHTML=`<div class="section-head"><h3>D-day</h3><button class="linkb" onclick="goView('calendar')">달력</button></div>`+(up.length?up.map(e=>{const n=Math.round((new Date(e.date+"T00:00")-new Date(td+"T00:00"))/864e5);return`<div class="srow"><b>${n?"D-"+n:"D-Day"}</b><span>${escapeHtml(e.title)}</span></div>`}).join(""):'<div class="empty" style="padding:12px">달력에서 일정을 추가해 보세요.</div>');$("#ddCard").classList.toggle("hidden",state.ui.ddShow===false);
 }
 function renderExtra(){
  if(view==="calendar")return renderCal();if(view==="settings")return renderSettings();if(view==="subjects")return renderSubjects();if(view==="timetable")return renderTT();if(view==="ai")return renderAI();if(view==="search")return renderSearch();
@@ -1383,7 +1388,7 @@ const ACC={indigo:["#5b5ce2","#3f8cff"],blue:["#2563eb","#38bdf8"],green:["#16a3
 const BGS={none:"",aurora:"linear-gradient(135deg,#dfe7ff,#f3e8ff 50%,#dbf4ff)",sunset:"linear-gradient(135deg,#ffe1ec,#fff0d9 55%,#e6e0ff)",mint:"linear-gradient(135deg,#d9fbea,#e0f2ff)"};
 function fixState(){
  state.ttg=state.ttg||{p:8,d:5};state.cmemo=state.cmemo||{};if(!state.ttc||typeof state.ttc!=="object")state.ttc={};delete state.ttc.p;delete state.ttc.d;state.plan.r=999;if(state.dev)state.role="dev";state.profile=state.profile||{nick:"",bio:"",goal:""};state.role=state.role||"";state.plist=state.plist||[];state.sub=state.sub||{};
- state.ui=Object.assign({accent:"indigo",dark:false,bg:"none",bgUrl:"",clock:"flip",h12:false,goal:120,neon:true,compact:false,autoDark:false,autoFs:false,noise:false,cs:1,goalNote:false,doneSnd:false,notif:false,quote:false,weekly:false,keys:false,leave:false},state.ui||{});
+ state.ui=Object.assign({accent:"indigo",dark:false,bg:"none",bgUrl:"",clock:"flip",h12:false,goal:120,neon:true,compact:false,autoDark:false,autoFs:false,noise:false,noiseType:"brown",noiseVol:50,calEv:true,ddShow:true,cs:1,goalNote:false,doneSnd:false,notif:false,quote:false,weekly:false,keys:false,leave:false},state.ui||{});
  state.yt=Object.assign({url:"",blur:30,dim:.6,sat:1.4,vol:50,card:.35},state.yt||{});
 }
 fixState();
@@ -1490,14 +1495,14 @@ function renderSettings(){
  const hasPw=!!(fbUser&&fbUser.providerData.some(p=>p.providerId==="password"));
  P.profile=row("아이디","로그인에 쓰는 이름이에요",`<input id="sNick" maxlength="12" value="${eh(dn())}">`)+row("이름","사이드바 계정 카드에 표시돼요",`<input id="sNm" value="${eh(sc.nm||"")}" placeholder="내 이름">`)+row("번호","",`<input id="sNo" type="number" min="1" max="60" value="${eh(sc.no||"")}">`)+row("한 줄 소개","",`<input id="sBio" maxlength="40" value="${eh(p.bio||"")}">`)+row("학습 목표","",`<input id="sGoal" maxlength="40" value="${eh(p.goal||"")}" placeholder="예: 기말고사 평균 90점">`);
  P.school=row("학교급","",`<select id="stLv">${op(L,state.level)}</select>`)+row("학교 이름","",`<input id="stSch" value="${eh(sc.name)}" placeholder="예: 인천중학교">`)+row("학년","",`<select id="stGr">${go(state.level,sc.grade)}</select>`)+row("반","",`<input id="stCl" type="number" min="1" max="30" value="${eh(sc.cls||"")}">`)+`<div class="sr col"><div class="sl"><b>과목</b><small>눌러서 선택하고 순서를 정해요</small></div><div class="subpick" id="subPick"></div><button class="btn" id="subApply" style="justify-self:start">과목 적용</button></div>`;
- P.look=row("포인트 색","버튼·카드·그라데이션 색이 모두 바뀌어요",`<div class="sw">${Object.entries(ACC).map(([k,a])=>`<button type="button" class="swb ${u.accent===k?"on":""}" data-a="${k}" style="background:linear-gradient(135deg,${a[0]},${a[1]})" aria-label="${k} 색"></button>`).join("")}</div>`)+row("화면 모드","다크 모드는 화면 전체가 어두워져요",`<select id="sDark">${op({0:"라이트",1:"다크"},u.dark?"1":"0")}</select>`)+row("할 일 체크 위치","",`<select id="stCk">${op({l:"왼쪽",r:"오른쪽"},state.chk==="r"?"r":"l")}</select>`)+row("공부 시계","",`<select id="sClock">${op({flip:"플립",plain:"미니멀"},u.clock)}</select>`)+row("시간제","",`<select id="s12">${op({0:"24시간",1:"12시간"},u.h12?"1":"0")}</select>`)+(pro?row("배경 프리셋","테스터·개발자 전용",`<select id="sBg">${op({none:"기본",aurora:"오로라",sunset:"선셋",mint:"민트"},u.bg)}</select>`)+row("배경 이미지 링크","테스터·개발자 전용",`<input id="sBgUrl" value="${eh(u.bgUrl||"")}" placeholder="https://...">`):"");
- P.study=row("하루 목표 (분)","AI 코치가 이 목표를 기준으로 추천해요",`<input id="sGoalM" type="number" min="10" max="900" value="${u.goal}">`)+row("기본 집중 (분)","",`<input id="sF" type="number" min="1" max="180" value="${pl.f}">`)+row("기본 휴식 (분)","",`<input id="sB" type="number" min="1" max="60" value="${pl.b}">`);
+ P.look=row("포인트 색","버튼·카드·그라데이션 색이 모두 바뀌어요",`<div class="sw">${Object.entries(ACC).map(([k,a])=>`<button type="button" class="swb ${u.accent===k?"on":""}" data-a="${k}" style="background:linear-gradient(135deg,${a[0]},${a[1]})" aria-label="${k} 색"></button>`).join("")}</div>`)+row("화면 모드","다크 모드는 화면 전체가 어두워져요",`<select id="sDark">${op({0:"라이트",1:"다크"},u.dark?"1":"0")}</select>`)+row("달력 일정 표시","달력 칸과 오늘 시간표에 내가 등록한 일정을 보여줘요",`<select id="sCalEv">${op({1:"켜기",0:"끄기"},u.calEv===false?"0":"1")}</select>`)+row("D-day 표시","홈 화면의 D-day 카드를 보여줘요",`<select id="sDd">${op({1:"켜기",0:"끄기"},u.ddShow===false?"0":"1")}</select>`)+row("할 일 체크 위치","",`<select id="stCk">${op({l:"왼쪽",r:"오른쪽"},state.chk==="r"?"r":"l")}</select>`)+row("공부 시계","",`<select id="sClock">${op({flip:"플립",plain:"미니멀"},u.clock)}</select>`)+row("시간제","",`<select id="s12">${op({0:"24시간",1:"12시간"},u.h12?"1":"0")}</select>`)+(pro?row("배경 프리셋","테스터·개발자 전용",`<select id="sBg">${op({none:"기본",aurora:"오로라",sunset:"선셋",mint:"민트"},u.bg)}</select>`)+row("배경 이미지 링크","테스터·개발자 전용",`<input id="sBgUrl" value="${eh(u.bgUrl||"")}" placeholder="https://...">`):"");
+ P.study=row("집중 소리","공부(집중) 중에 들려줘요. 영상 배경을 쓰면 자동으로 꺼져요",`<select id="sNoise">${op({0:"끄기",1:"켜기"},u.noise?"1":"0")}</select>`)+row("소리 종류","백색소음과 자연의 소리 중에서 골라요",`<select id="sNoiseType">${nzOpts(u.noiseType||"brown")}</select>`)+row("소리 크기","",`<div class="nzv"><input id="sNoiseVol" type="range" min="0" max="100" step="5" value="${u.noiseVol??50}"><b id="vNoiseVol">${u.noiseVol??50}%</b><button class="alt" id="sNoiseTest" type="button">▶ 미리듣기</button></div>`)+row("하루 목표 (분)","AI 코치가 이 목표를 기준으로 추천해요",`<input id="sGoalM" type="number" min="10" max="900" value="${u.goal}">`)+row("기본 집중 (분)","",`<input id="sF" type="number" min="1" max="180" value="${pl.f}">`)+row("기본 휴식 (분)","",`<input id="sB" type="number" min="1" max="60" value="${pl.b}">`);
  const wx=state.wx;
  P.wx=row("날씨·기온 표시","",`<select id="stWx">${op({0:"끄기",1:"켜기"},wx.on?"1":"0")}</select>`)+row("현재 위치",wx.lat?eh(wx.name||wx.lat+", "+wx.lon):"아직 설정하지 않았어요",`<button class="btn" id="wxAuto">현재 위치로 설정</button>`)+row("지역 검색","도시 이름을 입력해 설정해요",`<div class="inl"><input id="wxQ" placeholder="예: 인천"><button class="btn" id="wxGo">검색</button></div>`)+`<div class="wxres" id="wxRes"></div>`;
  P.secure=(hasPw?row("현재 비밀번호","변경하려면 먼저 현재 비밀번호를 입력해요",`<input id="sCurPw" type="password" autocomplete="current-password">`)+row("새 비밀번호","6자 이상",`<div class="inl"><input id="sNewPw" type="password" autocomplete="new-password"><button class="btn" id="sPwBtn">변경</button></div>`):row("비밀번호","구글 계정은 구글에서 비밀번호를 관리해요",""))+row("비밀번호 재설정 메일","이메일 계정에서 사용할 수 있어요",`<button class="alt" id="sMail">메일 보내기</button>`)+row("로그아웃","이 기기에서 로그아웃해요",`<button class="alt" id="sOut">로그아웃</button>`)+(state.dev||state.role?row("개발자·테스터 모드","",`<button class="alt" id="sRoff">모드 해제</button>`):"");
  P.privacy=row("사이드바에 학교 정보 표시","계정 카드의 학교·학년·반 줄이에요",`<select id="sHide">${op({0:"표시",1:"숨김"},u.hideInfo?"1":"0")}</select>`)+row("데이터 삭제","할 일·공부 기록·내신·일정·시간표를 모두 지워요",`<button class="alt danger" id="sWipe">데이터 삭제</button>`)+row("계정 삭제","계정과 클라우드 기록이 영구 삭제돼요",`<button class="alt danger" id="sDel">계정 삭제</button>`);
 
- P.beta=row("네온 효과","개발자·테스터 이메일의 빛나는 효과",`<select id="sNeon">${op({1:"켜기",0:"끄기"},u.neon===false?"0":"1")}</select>`)+row("컴팩트 UI","여백을 줄여 한 화면에 더 많이 보여요",`<select id="sCompact">${op({0:"끄기",1:"켜기"},u.compact?"1":"0")}</select>`)+row("시스템 테마 따라가기","컴퓨터의 라이트·다크 설정에 맞춰요",`<select id="sAutoDark">${op({0:"끄기",1:"켜기"},u.autoDark?"1":"0")}</select>`)+row("공부 시작 시 자동 전체 화면","공부를 시작하면 전체 화면으로 바뀌어요",`<select id="sAutoFs">${op({0:"끄기",1:"켜기"},u.autoFs?"1":"0")}</select>`)+row("집중 백색소음","공부(집중) 중에 잔잔한 소음을 들려줘요",`<select id="sNoise">${op({0:"끄기",1:"켜기"},u.noise?"1":"0")}</select>`)+row("공부 시계 크기","공부 화면의 시계 카드 크기",`<select id="sCs">${op({0.8:"작게",1:"보통",1.2:"크게",1.4:"아주 크게"},String(u.cs||1))}</select>`)+row("목표 달성 알림","하루 목표 시간을 채우면 알려줘요",`<select id="sGoalN">${op({0:"끄기",1:"켜기"},u.goalNote?"1":"0")}</select>`)+row("할 일 완료 효과음","할 일을 체크하면 경쾌한 소리가 나요",`<select id="sDoneSnd">${op({0:"끄기",1:"켜기"},u.doneSnd?"1":"0")}</select>`)+row("집중·휴식 전환 알림","시간이 바뀌면 시스템 알림으로 알려줘요",`<select id="sNotif">${op({0:"끄기",1:"켜기"},u.notif?"1":"0")}</select>`)+row("오늘의 응원 문구","홈 화면에 하루 한 줄 응원 문구가 떠요",`<select id="sQuote">${op({0:"끄기",1:"켜기"},u.quote?"1":"0")}</select>`)+row("주간 공부 리포트","AI 코치 화면에 7일 공부 그래프가 나와요",`<select id="sWeekly">${op({0:"끄기",1:"켜기"},u.weekly?"1":"0")}</select>`)+row("키보드 단축키","N 새 할 일 · S 공부 시작 · C 달력 · T 시간표 · / 검색",`<select id="sKeys">${op({0:"끄기",1:"켜기"},u.keys?"1":"0")}</select>`)+row("집중 이탈 경고","공부 중 다른 창으로 나가면 알려주고 횟수를 세요",`<select id="sLeave">${op({0:"끄기",1:"켜기"},u.leave?"1":"0")}</select>`);
+ P.beta=row("네온 효과","개발자·테스터 이메일의 빛나는 효과",`<select id="sNeon">${op({1:"켜기",0:"끄기"},u.neon===false?"0":"1")}</select>`)+row("컴팩트 UI","여백을 줄여 한 화면에 더 많이 보여요",`<select id="sCompact">${op({0:"끄기",1:"켜기"},u.compact?"1":"0")}</select>`)+row("시스템 테마 따라가기","컴퓨터의 라이트·다크 설정에 맞춰요",`<select id="sAutoDark">${op({0:"끄기",1:"켜기"},u.autoDark?"1":"0")}</select>`)+row("공부 시작 시 자동 전체 화면","공부를 시작하면 전체 화면으로 바뀌어요",`<select id="sAutoFs">${op({0:"끄기",1:"켜기"},u.autoFs?"1":"0")}</select>`)+row("공부 시계 크기","공부 화면의 시계 카드 크기",`<select id="sCs">${op({0.8:"작게",1:"보통",1.2:"크게",1.4:"아주 크게"},String(u.cs||1))}</select>`)+row("목표 달성 알림","하루 목표 시간을 채우면 알려줘요",`<select id="sGoalN">${op({0:"끄기",1:"켜기"},u.goalNote?"1":"0")}</select>`)+row("할 일 완료 효과음","할 일을 체크하면 경쾌한 소리가 나요",`<select id="sDoneSnd">${op({0:"끄기",1:"켜기"},u.doneSnd?"1":"0")}</select>`)+row("집중·휴식 전환 알림","시간이 바뀌면 시스템 알림으로 알려줘요",`<select id="sNotif">${op({0:"끄기",1:"켜기"},u.notif?"1":"0")}</select>`)+row("오늘의 응원 문구","홈 화면에 하루 한 줄 응원 문구가 떠요",`<select id="sQuote">${op({0:"끄기",1:"켜기"},u.quote?"1":"0")}</select>`)+row("주간 공부 리포트","AI 코치 화면에 7일 공부 그래프가 나와요",`<select id="sWeekly">${op({0:"끄기",1:"켜기"},u.weekly?"1":"0")}</select>`)+row("키보드 단축키","N 새 할 일 · S 공부 시작 · C 달력 · T 시간표 · / 검색",`<select id="sKeys">${op({0:"끄기",1:"켜기"},u.keys?"1":"0")}</select>`)+row("집중 이탈 경고","공부 중 다른 창으로 나가면 알려주고 횟수를 세요",`<select id="sLeave">${op({0:"끄기",1:"켜기"},u.leave?"1":"0")}</select>`);
  P.dev=row("개인정보 블러","이름·아이디·이메일·학교 정보를 모든 화면에서 흐리게 가려요",`<select id="sBlur">${op({0:"끄기",1:"켜기"},u.blurInfo?"1":"0")}</select>`)+row("내 계정 정보","UID·이메일·로그인 방식 등",`<button class="alt" id="dvInfo">불러오기</button>`)+`<div class="wxres" id="dvInfoBox"></div>`+row("데이터 찾기","키나 값으로 내 데이터를 찾아요",`<div class="inl"><input id="dvQ" placeholder="예: 수학"><button class="btn" id="dvFind">찾기</button></div>`)+`<div class="wxres" id="dvRes"></div>`+row("전체 사용자","아이디·학교·최근 수정 시간을 불러와요",`<button class="alt" id="dvUsers">사용자 불러오기</button>`)+`<div class="wxres" id="dvUL"></div><div class="sr col" id="dvEd" hidden><div class="sl"><b id="dvEdT">데이터 편집</b><small>JSON을 고친 뒤 저장해요. 비밀번호는 직접 못 바꾸고 재설정 메일로 바꿔요.</small></div><textarea id="dvJson" class="dvj" spellcheck="false"></textarea><div class="r2"><button class="btn" id="dvSave">저장</button><button class="alt" id="dvMail">비밀번호 재설정 메일</button></div></div>`;
  const us=updS||{};
  P.app=row("현재 버전",`<span id="verTxt" class="verbtn" role="button" tabindex="0">${appVer?"v"+appVer:"웹 버전"}</span>`,`<button class="alt" id="uChk" ${window.studyon?"":"disabled"}>업데이트 확인</button>`)+`<div class="sr" id="codeRow" hidden><div class="sl"><b>코드 입력</b></div><div class="sc"><div class="inl"><input id="codeIn" type="password" autocomplete="off" placeholder="코드"><button class="btn" id="codeGo">확인</button></div></div></div>`+row("업데이트 상태",us.s==="ready"?"새 버전 v"+us.v+"이 준비됐어요":us.s==="progress"?"내려받는 중 "+us.p+"%":us.s==="downloading"?"새 버전 v"+us.v+" 내려받는 중":us.s==="checking"?"확인하는 중이에요":us.s==="error"?"확인에 실패했어요 · "+eh(us.m||""):"최신 상태예요",us.s==="ready"?'<button class="btn" id="uNow">지금 다시 시작</button>':"")+row("약관 및 정책","이용약관 · 개인정보 처리방침 · 계정 안내",`<div class="r2"><button class="alt" data-tm="terms">이용약관</button><button class="alt" data-tm="privacy">개인정보</button><button class="alt" data-tm="account">계정</button></div>`);
@@ -1528,7 +1533,7 @@ function renderSettings(){
  if($("#sWipe"))$("#sWipe").onclick=()=>{if(!confirm("데이터를 모두 삭제할까요? 되돌릴 수 없어요."))return;Object.assign(state,{tasks:[],grades:[],events:[],history:{},study:{},sub:{},tt:{},ttc:{}});save();render();toast("모두 지웠어요.")};
  if($("#sDel"))$("#sDel").onclick=async()=>{if(!fbUser||!confirm("계정과 모든 기록을 영구 삭제할까요? 되돌릴 수 없어요."))return;try{const uid=fbUser.uid,n=(fbUser.displayName||"").toLowerCase();await firebase.database().ref("studyflow/"+uid).remove();if(n)await firebase.database().ref("nicknames/"+n).remove().catch(()=>{});await fbUser.delete();[KEY,KEY+"_backup",AUK].forEach(k=>localStorage.removeItem(k));dirty=false;location.reload()}catch(e){toast(e.code==="auth/requires-recent-login"?"보안을 위해 다시 로그인한 뒤 시도해 주세요.":errKo(e))}};
  x.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>openTerms(b.dataset.tm));
- on("#sNeon",v=>{state.ui.neon=v==="1"});on("#sCompact",v=>{state.ui.compact=v==="1"});on("#sAutoDark",v=>{state.ui.autoDark=v==="1"});on("#sAutoFs",v=>{state.ui.autoFs=v==="1"});on("#sNoise",v=>{state.ui.noise=v==="1"});on("#sCs",v=>{state.ui.cs=+v});on("#sGoalN",v=>{state.ui.goalNote=v==="1"});on("#sDoneSnd",v=>{state.ui.doneSnd=v==="1"});on("#sNotif",v=>{state.ui.notif=v==="1";if(v==="1"&&"Notification" in window)Notification.requestPermission()});on("#sQuote",v=>{state.ui.quote=v==="1"});on("#sWeekly",v=>{state.ui.weekly=v==="1"});on("#sKeys",v=>{state.ui.keys=v==="1"});on("#sLeave",v=>{state.ui.leave=v==="1"});
+ on("#sNeon",v=>{state.ui.neon=v==="1"});on("#sCompact",v=>{state.ui.compact=v==="1"});on("#sAutoDark",v=>{state.ui.autoDark=v==="1"});on("#sAutoFs",v=>{state.ui.autoFs=v==="1"});on("#sNoise",v=>{state.ui.noise=v==="1"});on("#sCalEv",v=>{state.ui.calEv=v==="1"});on("#sDd",v=>{state.ui.ddShow=v==="1"});on("#sNoiseType",v=>{state.ui.noiseType=v;if(pv)nzTest(true)});nzBind();on("#sCs",v=>{state.ui.cs=+v});on("#sGoalN",v=>{state.ui.goalNote=v==="1"});on("#sDoneSnd",v=>{state.ui.doneSnd=v==="1"});on("#sNotif",v=>{state.ui.notif=v==="1";if(v==="1"&&"Notification" in window)Notification.requestPermission()});on("#sQuote",v=>{state.ui.quote=v==="1"});on("#sWeekly",v=>{state.ui.weekly=v==="1"});on("#sKeys",v=>{state.ui.keys=v==="1"});on("#sLeave",v=>{state.ui.leave=v==="1"});
  if($("#dvInfo")){let all={},cur=null;const fmt=o=>JSON.stringify(o,null,1);
   $("#dvInfo").onclick=()=>{const u=fbUser;$("#dvInfoBox").innerHTML=[["UID",u.uid],["이메일",u.email],["이메일 인증",u.emailVerified?"예":"아니오"],["로그인 방식",u.providerData.map(p=>p.providerId).join(", ")],["가입",u.metadata.creationTime],["마지막 로그인",u.metadata.lastSignInTime]].map(([a,b])=>`<div class="kv"><b>${a}</b><span>${eh(String(b||"-"))}</span></div>`).join("")};
   const walk=(o,pth,q,out)=>{for(const k in o){const v=o[k],pp=pth+"/"+k,obj=v&&typeof v==="object";if(k.toLowerCase().includes(q)||(!obj&&String(v).toLowerCase().includes(q)))out.push([pp,obj?"{…}":String(v)]);if(obj&&out.length<60)walk(v,pp,q,out)}};
@@ -1581,10 +1586,14 @@ const HOL={"01-01":"신정","03-01":"삼일절","05-05":"어린이날","06-06":"
 const MEN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const CPAL=["#6366f1","#3b82f6","#10b981","#f59e0b","#ef4444","#ec4899"];let evC=CPAL[0];
 function evCycle(id){const e=state.events.find(a=>a.id===id);if(!e)return;e.color=CPAL[(CPAL.indexOf(e.color||CPAL[0])+1)%CPAL.length];save();renderCal()}
+function devPctUi(pct){const b=$("#devPct");if(!b)return;b.hidden=!state.dev;if(!state.dev)return;const i=$("#devPctIn");if(document.activeElement!==i)i.value=pct;$("#devPctMode").textContent=typeof state.devPct==="number"?"수동 설정 중":"자동 계산"}
+$("#devPctGo").onclick=()=>{const v=Math.round(+$("#devPctIn").value);if(isNaN(v))return;state.devPct=Math.max(0,Math.min(100,v));render()};
+$("#devPctAuto").onclick=()=>{delete state.devPct;render()};
+$("#devPctIn").onkeydown=e=>{if(e.key==="Enter")$("#devPctGo").click()};
 function renderCal(){
  const x=$("#extra"),y=cal.getFullYear(),m=cal.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),td=dateKey();
  let c="";for(let i=0;i<first;i++)c+='<div class="c2 e"></div>';
- for(let d=1;d<=days;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),w=(first+d-1)%7,hol=HOL[p2(m+1)+"-"+p2(d)],mn=Math.floor((state.study[k]||0)/60),ev=state.events.filter(e=>e.date===k);
+ for(let d=1;d<=days;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),w=(first+d-1)%7,hol=HOL[p2(m+1)+"-"+p2(d)],mn=Math.floor((state.study[k]||0)/60),ev=state.ui.calEv===false?[]:state.events.filter(e=>e.date===k);
   c+=`<button class="c2 ${w===0||hol?"su":w===6?"sa":""} ${k===selDay?"sel":""} ${k===td?"today":""}" onclick="selDay='${k}';renderCal()" aria-label="${m+1}월 ${d}일"><b>${d}</b>${state.cmemo[k]?'<i class="cn" title="메모">✎</i>':""}${hol?`<i class="hl">${hol}</i>`:""}${ev.slice(0,2).map(e=>`<span class="ce" style="--c:${e.color||CPAL[0]}">${eh(e.title)}</span>`).join("")}${ev.length>2?`<span class="ce more">+${ev.length-2}</span>`:""}${mn?`<em class="cm">${mn}분</em>`:""}</button>`}
  for(let i=(first+days)%7?7-(first+days)%7:0;i>0;i--)c+='<div class="c2 e"></div>';
  const evs=state.events.filter(e=>e.date===selDay),sm=Math.floor((state.study[selDay]||0)/60);
@@ -1680,10 +1689,74 @@ $("#tmX").onclick=closeTerms;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#tModal").hidden)closeTerms()});
 document.querySelectorAll("#auth [data-tm]").forEach(b=>b.onclick=()=>openTerms(b.dataset.tm));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(state.ui.autoDark)applyUi()});
-let nz=null;
-function noiseOn(){if(nz)return;try{const ac=new (window.AudioContext||window.webkitAudioContext)(),len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const g=ac.createGain();g.gain.value=.12;src.connect(g);g.connect(ac.destination);src.start();nz={ac,src}}catch(e){}}
-function noiseOff(){if(!nz)return;try{nz.src.stop();nz.ac.close()}catch(e){}nz=null}
-setInterval(()=>{const w=state.ui.noise&&S.open&&isRunning()&&!(S.mode==="timer"&&S.tm.phase==="break");w?noiseOn():noiseOff()},600);
+/* ===== 집중 소리 (백색소음 · 자연의 소리) — 전부 코드로 만들어서 파일이 필요 없어요 ===== */
+const NZ_GROUPS=[["백색소음",[["white","화이트 노이즈"],["pink","핑크 노이즈"],["brown","브라운 노이즈"]]],["자연의 소리",[["rain","빗소리"],["storm","천둥 치는 비"],["wind","바람 소리"],["waves","파도 소리"],["stream","시냇물"],["fire","모닥불"],["forest","숲속 새소리"],["night","여름밤 벌레소리"]]]];
+const nzOpts=c=>NZ_GROUPS.map(([g,l])=>`<optgroup label="${g}">${l.map(([k,n])=>`<option value="${k}" ${k===c?"selected":""}>${n}</option>`).join("")}</optgroup>`).join("");
+function nzBuf(ac,kind){
+ const len=ac.sampleRate*4,fd=2000,t=new Float32Array(len+fd);
+ if(kind==="white"){for(let i=0;i<t.length;i++)t[i]=Math.random()*2-1}
+ else if(kind==="pink"){let a=0,b=0,c=0,d=0,e=0,f=0,g=0;for(let i=0;i<t.length;i++){const w=Math.random()*2-1;a=.99886*a+w*.0555179;b=.99332*b+w*.0750759;c=.969*c+w*.153852;d=.8665*d+w*.3104856;e=.55*e+w*.5329522;f=-.7616*f-w*.016898;t[i]=a+b+c+d+e+f+g+w*.5362;g=w*.115926}}
+ else{let l=0;for(let i=0;i<t.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;t[i]=l}}
+ const buf=ac.createBuffer(1,len,ac.sampleRate),o=buf.getChannelData(0);
+ for(let i=0;i<len;i++)o[i]=i<fd?t[i]*(i/fd)+t[len+i]*(1-i/fd):t[i];
+ let q=0;for(let i=0;i<len;i++)q+=o[i]*o[i];const k=.25/Math.sqrt(q/len||1);for(let i=0;i<len;i++)o[i]*=k;
+ return buf}
+function nzBuild(ac,kind,out){
+ const nodes=[],timers=[],bufs={};let alive=true;
+ const buf=k=>bufs[k]||(bufs[k]=nzBuf(ac,k));
+ const src=k=>{const s=ac.createBufferSource();s.buffer=buf(k);s.loop=true;s.start(0,Math.random()*3);nodes.push(s);return s};
+ const flt=(t,f,q)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;if(q!=null)n.Q.value=q;return n};
+ const gn=v=>{const g=ac.createGain();g.gain.value=v;return g};
+ const osc=(t,f)=>{const o=ac.createOscillator();o.type=t;o.frequency.value=f;o.start();nodes.push(o);return o};
+ const mod=(rate,depth,param)=>{const o=osc("sine",rate),g=gn(depth);o.connect(g);g.connect(param)};
+ const link=(...a)=>{for(let i=0;i<a.length-1;i++)a[i].connect(a[i+1])};
+ const later=(fn,min,max)=>{const o={id:0},w=()=>min+Math.random()*(max-min),go=()=>{if(!alive)return;fn();o.id=setTimeout(go,w())};timers.push(o);o.id=setTimeout(go,w())};
+ const burst=(dur,f,q,type,peak)=>{const s=ac.createBufferSource();s.buffer=buf("white");const g=gn(0);link(s,flt(type,f,q),g,out);const t=ac.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+dur*.2);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.start(t,Math.random()*3);s.stop(t+dur+.05)};
+ const chirp=(f,t)=>{const o=ac.createOscillator(),g=gn(0);o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(.7+Math.random()*.7),t+.12);link(o,g,out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4+Math.random()*.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.start(t);o.stop(t+.15)};
+ const thunder=()=>{const s=ac.createBufferSource();s.buffer=buf("brown");const g=gn(0),t=ac.currentTime,d=3+Math.random()*3;link(s,flt("lowpass",160+Math.random()*120),g,out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(2.2,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.start(t,Math.random()*3);s.stop(t+d+.1)};
+ const rain=()=>{link(src("white"),flt("highpass",900),flt("lowpass",9000),gn(.55),out);link(src("pink"),flt("bandpass",1400,.6),gn(.8),out);later(()=>burst(.04,2500+Math.random()*4500,2,"bandpass",.25+Math.random()*.3),30,140)};
+ const L={
+  white:()=>link(src("white"),gn(.7),out),
+  pink:()=>link(src("pink"),gn(.9),out),
+  brown:()=>link(src("brown"),gn(1),out),
+  rain,
+  storm:()=>{rain();later(thunder,9000,26000)},
+  wind:()=>{const bp=flt("bandpass",500,.7),g=gn(.7);link(src("pink"),bp,g,out);mod(.07,260,bp.frequency);mod(.13,.35,g.gain);link(src("brown"),flt("lowpass",300),gn(.8),out)},
+  waves:()=>{const g=gn(.55),h=gn(.1);link(src("brown"),flt("lowpass",1000),g,out);mod(.1,.45,g.gain);link(src("white"),flt("highpass",2500),h,out);mod(.1,.08,h.gain)},
+  stream:()=>{[[600,3],[1100,3],[1900,3],[3200,2]].forEach(([f,q])=>{const g=gn(.5);link(src("white"),flt("bandpass",f,q),g,out);mod(4+Math.random()*5,.22,g.gain)});link(src("pink"),flt("lowpass",700),gn(.5),out)},
+  fire:()=>{link(src("brown"),flt("lowpass",450),gn(1),out);later(()=>burst(.01+Math.random()*.04,1200+Math.random()*3000,1,"highpass",.2+Math.random()*.6),50,420)},
+  forest:()=>{link(src("pink"),flt("lowpass",1100),gn(.5),out);later(()=>{const n=1+Math.floor(Math.random()*4),t=ac.currentTime+.05,f0=2200+Math.random()*2200;for(let i=0;i<n;i++)chirp(f0*(1+Math.random()*.15),t+i*.16)},700,3800)},
+  night:()=>{link(src("pink"),flt("lowpass",900),gn(.35),out);[[4300,13,.31],[4700,11,.23],[3900,15,.17]].forEach(([f,r,gr])=>{const o=osc("sine",f),a=gn(0),gate=gn(.5);mod(r,.12,a.gain);link(o,a,gate,out);mod(gr,.5,gate.gain)})}
+ };
+ (L[kind]||L.brown)();
+ return()=>{alive=false;timers.forEach(o=>clearTimeout(o.id));nodes.forEach(n=>{try{n.stop()}catch(e){}})};
+}
+function nzStart(type){
+ const ac=new (window.AudioContext||window.webkitAudioContext)(),out=ac.createGain();
+ out.gain.value=0;out.connect(ac.destination);
+ const kill=nzBuild(ac,type,out),o={t:type};
+ o.vol=()=>{const v=Math.max(0,Math.min(100,state.ui.noiseVol??50))/100;try{out.gain.setTargetAtTime(v*v*.9,ac.currentTime,.25)}catch(e){}};
+ o.stop=()=>{try{out.gain.setTargetAtTime(0,ac.currentTime,.08)}catch(e){}setTimeout(()=>{try{kill()}catch(e){}try{ac.close()}catch(e){}},350)};
+ try{ac.resume()}catch(e){}
+ o.vol();return o}
+let nz=null,pv=null,pvT=0;
+function noiseOn(){const t=state.ui.noiseType||"brown";if(nz&&nz.t===t){nz.vol();return}noiseOff();try{nz=nzStart(t)}catch(e){nz=null}}
+function noiseOff(){if(!nz)return;nz.stop();nz=null}
+/* 영상(유튜브·mp4) 배경을 쓰면 소리는 안 내요 */
+function bgVideo(){const u=((state.yt&&state.yt.url)||"").trim();return !!u&&(!!ytId(u)||/\.(mp4|webm)(\?|$)/i.test(u))}
+setInterval(()=>{const w=state.ui.noise&&!bgVideo()&&S.open&&isRunning()&&!(S.mode==="timer"&&S.tm.phase==="break");w?noiseOn():noiseOff()},600);
+/* 설정 화면: 미리듣기 */
+function nzBtn(){const b=$("#sNoiseTest");if(b)b.textContent=pv?"■ 멈추기":"▶ 미리듣기"}
+function nzTest(re){const had=!!pv;if(pv){pv.stop();pv=null;clearTimeout(pvT)}if(had&&re!==true){nzBtn();return}
+ try{pv=nzStart(state.ui.noiseType||"brown");pvT=setTimeout(()=>{if(pv){pv.stop();pv=null;nzBtn()}},12000)}catch(e){pv=null}nzBtn()}
+function nzBind(){const r=$("#sNoiseVol");if(r){r.oninput=()=>{state.ui.noiseVol=+r.value;$("#vNoiseVol").textContent=r.value+"%";if(pv)pv.vol();if(nz)nz.vol()};r.onchange=()=>save()}
+ const b=$("#sNoiseTest");if(b){b.onclick=nzTest;nzBtn()}}
+/* 공부 시작 화면: 빠른 선택 */
+function nzSync(){const s=$("#pNz"),r=$("#pNzV");if(!s||!r)return;
+ if(!s.options.length){s.innerHTML='<option value="off">끄기</option>'+nzOpts("");
+  s.onchange=()=>{if(s.value==="off")state.ui.noise=false;else{state.ui.noise=true;state.ui.noiseType=s.value}save()};
+  r.oninput=()=>{state.ui.noiseVol=+r.value;$("#vNz").textContent=r.value+"%";if(nz)nz.vol()};r.onchange=()=>save()}
+ s.value=state.ui.noise?(state.ui.noiseType||"brown"):"off";r.value=state.ui.noiseVol??50;$("#vNz").textContent=r.value+"%"}
 function gToast(t){let e=$("#gToast");if(!e){e=document.createElement("div");e.id="gToast";e.className="upd";document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},6000)}
 setInterval(()=>{if(!state.ui.goalNote)return;const k=dateKey();if((state.study[k]||0)/60>=(state.ui.goal||120)&&state.goalHit!==k){state.goalHit=k;save();try{beep()}catch(e){}gToast("오늘 공부 목표를 달성했어요! 정말 잘했어요")}},4000);
 /* ===== 베타 기능 6종 ===== */
