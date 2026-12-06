@@ -23,6 +23,7 @@ function create(){
  session.defaultSession.setUserAgent(ua);
  const w=new BrowserWindow({width:1280,height:820,minWidth:900,minHeight:600,title:"StudyOn",backgroundColor:"#f5f7fb",icon:nativeImage.createFromPath(path.join(__dirname,"icon-512.png")),webPreferences:{contextIsolation:true,autoplayPolicy:"no-user-gesture-required",preload:path.join(__dirname,"preload.js")}});
  Menu.setApplicationMenu(null);w.loadURL(url);
+ w.webContents.on("before-input-event",(e,i)=>{if(i.type==="keyDown"&&i.key==="F11"){e.preventDefault();w.setFullScreen(!w.isFullScreen())}});
  w.webContents.setWindowOpenHandler(({url:u})=>{
   if(/accounts\.google\.com|firebaseapp\.com|googleapis\.com/.test(u))return{action:"allow",overrideBrowserWindowOptions:{width:520,height:700,autoHideMenuBar:true,parent:w}};
   shell.openExternal(u);return{action:"deny"};
@@ -39,6 +40,7 @@ autoUpdater.on("checking-for-update",()=>send("upd",{s:"checking"}));
 autoUpdater.on("update-not-available",()=>send("upd",{s:"none"}));
 autoUpdater.on("error",e=>{const t=String((e&&e.message)||e);send("upd",{s:"error",m:/404|Not Found|latest version|Cannot find/i.test(t)?"저장소가 공개(Public)인지, 릴리스가 있는지 확인해 주세요":t.slice(0,80)})});
 const checkUpd=()=>{if(app.isPackaged)autoUpdater.checkForUpdates().catch(()=>{})};
+ipcMain.on("fs-toggle",e=>{const w=BrowserWindow.fromWebContents(e.sender);if(w)w.setFullScreen(!w.isFullScreen())});
 ipcMain.on("upd-check",checkUpd);ipcMain.on("upd-install",()=>autoUpdater.quitAndInstall());
 ipcMain.handle("app-info",()=>({v:app.getVersion()}));
 if(!app.requestSingleInstanceLock())app.quit();

@@ -454,8 +454,48 @@ html[data-dark] .ring{background:conic-gradient(var(--primary) 0,var(--primary2)
 .myacct .acct-h{background:transparent}.myacct .acct-h:hover{background:rgba(255,255,255,.06)}.myacct .av{background:var(--primary)}
 .em.dev span,.em.tester span{background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit}
 .verbtn{cursor:pointer;font-weight:600}
-html[data-pblur] .pv,html[data-pblur] .topbar .eyebrow{filter:blur(6px);user-select:none}
+html[data-pblur] .pv,html[data-pblur] .topbar .eyebrow{filter:blur(6px)!important;user-select:none}
 html[data-pblur] :is(#sNick,#sNm,#sNo,#stSch,#stCl,#stNm,#sBio,#sGoal):not(:focus){filter:blur(5px)}
+.devb,.devtag{display:none!important}
+.myacct .em.dev span:last-child,.myacct .em.tester span:last-child{-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.myacct .em.dev span:last-child{background-image:linear-gradient(90deg,#e879f9,#a855f7 45%,#7c3aed);filter:drop-shadow(0 0 5px rgba(192,132,252,.9)) drop-shadow(0 0 12px rgba(139,92,246,.7))}
+.myacct .em.tester span:last-child{background-image:linear-gradient(90deg,#38bdf8,#3b82f6 50%,#22d3ee);filter:drop-shadow(0 0 5px rgba(56,189,248,.9)) drop-shadow(0 0 12px rgba(59,130,246,.7))}
+html[data-noneon] .myacct .em.dev span:last-child,html[data-noneon] .myacct .em.tester span:last-child{filter:none}
+.set-nav button{display:flex;align-items:center;gap:10px}.set-nav .ti{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--surface2);font-size:14px}.set-nav button.on .ti{background:rgba(255,255,255,.22)}
+.set-pane h4{font-size:19px;padding-bottom:8px;border-bottom:1px solid var(--line)}.sr:hover{background:color-mix(in srgb,var(--primary) 4%,transparent)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--line)}.kv span{color:var(--muted);word-break:break-all;text-align:right}
+.dvj{width:100%;min-height:220px;font-family:ui-monospace,Consolas,monospace;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--text)}
+.tcell{width:100%;min-height:44px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:13px;transition:transform .12s,background .15s}.tcell:hover{background:var(--tint);transform:translateY(-1px)}
+.tcell.has{border:0;background:hsl(var(--h) 80% 91%);color:hsl(var(--h) 55% 26%)}
+html[data-dark] .tcell.has{background:hsl(var(--h) 45% 24%);color:hsl(var(--h) 85% 86%)}
+.ttpop{position:fixed;z-index:90;width:250px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 50px rgba(20,28,60,.28);animation:vIn .15s ease}
+.tp-t{font-weight:800;font-size:13px;margin-bottom:10px}.tp-g{display:flex;flex-wrap:wrap;gap:6px}
+.tp-c{border-radius:999px;padding:7px 13px;font-weight:700;font-size:12px;background:hsl(var(--h) 80% 91%);color:hsl(var(--h) 55% 26%);border:2px solid transparent}.tp-c.on{border-color:hsl(var(--h) 60% 45%)}
+html[data-dark] .tp-c{background:hsl(var(--h) 45% 24%);color:hsl(var(--h) 85% 86%)}
+.tp-x{margin-top:10px;width:100%;background:var(--surface2);border-radius:10px;padding:9px;font-weight:700;color:var(--muted)}
+.c2 .ce{background:color-mix(in srgb,var(--c,#6366f1) 18%,transparent);color:var(--c,var(--ink))}.c2 .cn{position:absolute;top:8px;right:9px;font-style:normal;font-size:11px;color:var(--muted)}
+.ecol{width:18px;height:18px;border-radius:50%;flex:none;border:0}.cpal{display:flex;gap:8px;margin:12px 0 4px}.cp{width:22px;height:22px;border-radius:50%;border:2px solid transparent}.cp.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px currentColor;outline:2px solid var(--text);outline-offset:2px}
+.dmemo{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface2);color:var(--text);outline:none}
+.s2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.s2 .s2-more .row2{grid-template-columns:repeat(2,1fr)}
+.s2 .s2-more{display:grid;gap:12px;background:#f6f7fd;border-radius:16px;padding:14px;animation:vIn .25s ease}
+.morebtn{justify-self:start;background:none;color:var(--ink);font-weight:700;padding:4px 2px;font-size:13px}
+.fsb{margin-left:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 10px;color:var(--muted);font-size:15px}
+html[data-compact] .card{padding:16px}html[data-compact] .main{padding:20px 26px}html[data-compact] .task{padding:10px 12px}html[data-compact] .section-head{margin-bottom:10px}
+
+/* dark text */
+html[data-dark] .s-card{color:var(--text)}
+html[data-dark] .study .s-card input,html[data-dark] .study .s-card select{color:var(--text)}
+html[data-dark] .study .s-card .alt{color:var(--text)}
+html[data-dark] select option{color:var(--text)}
+html[data-dark] #report{color:var(--text)}
+html[data-dark] #report .rp-sub{color:var(--text)}
+html[data-dark] #report .rp-sum span{color:var(--text)}
+html[data-dark] .g-btn{color:var(--text)}
+html[data-dark] .gbtn{color:var(--text)}
+html[data-dark] .au-form{color:var(--text)}
+html[data-dark] .au-form label{color:var(--text)}
+html[data-dark] .au-form input:not([type=checkbox]){color:var(--text)}
+html[data-dark] body,html[data-dark] .card,html[data-dark] .set-pane{color:var(--text)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a5cdd">
@@ -487,7 +527,7 @@ if(!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey))window.FIREBASE_CONF
 <main class="main">
   <header class="topbar">
     <div><div class="eyebrow">Study Dashboard</div><h1 id="pageTitle">오늘 공부</h1></div>
-    <div class="date"><span id="todayDate"></span><span id="wxBox" style="display:none"></span></div>
+    <div class="date"><span id="todayDate"></span><span id="wxBox" style="display:none"></span><button class="fsb" id="appFs" title="전체 화면 (F11)" aria-label="전체 화면">⛶</button></div>
   </header>
 
   <div class="grid">
@@ -547,19 +587,16 @@ if(!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey))window.FIREBASE_CONF
 <div class="study hidden" id="study" data-theme="midnight" role="dialog" aria-modal="true" aria-label="공부 시작">
   <div class="s-yt" id="sYt"></div>
   <div class="s-setup" id="sSetup" hidden><div class="s-card s2">
-    <div><h3>공부 시작하기</h3><p class="s2-s">오늘 할 공부와 분위기를 정해요</p></div>
-    <div class="s2-g">
-     <div class="s2-c"><h4>공부 계획</h4>
-      <div class="row" style="grid-template-columns:1fr 1fr"><label>과목<select id="pSub"></select></label><label>할 일<select id="pTask"></select></label></div>
-      <div class="row"><label>집중 (분)<input id="pF" type="number" min="1" max="180"></label><label>휴식 (분)<input id="pB" type="number" min="1" max="60"></label></div>
-      <div class="row" style="grid-template-columns:1fr 1fr"><label>시계 표시<select id="pStyle"><option value="flip">플립</option><option value="plain">미니멀</option></select></label><label>시간제<select id="p12"><option value="0">24시간</option><option value="1">12시간</option></select></label></div>
-     </div>
-     <div class="s2-c"><h4>배경 · 소리</h4>
+    <div><h3>공부 시작하기</h3><p class="s2-s">오늘 할 공부만 정하면 바로 시작할 수 있어요</p></div>
+    <div class="row2"><label>과목<select id="pSub"></select></label><label>할 일<select id="pTask"></select></label></div>
+    <div class="row2"><label>집중 (분)<input id="pF" type="number" min="1" max="180"></label><label>휴식 (분)<input id="pB" type="number" min="1" max="60"></label></div>
+    <label>배경 링크 (선택)<input id="pYt" placeholder="유튜브·재생목록·이미지·mp4 링크 / 비우면 사용 안 함"></label>
+    <button class="morebtn" id="pMoreBtn" type="button">더보기 ▾</button>
+    <div class="s2-more" id="pMore" hidden>
       <label>저장된 배경<select id="pPl"></select></label>
-      <label>링크 (유튜브·재생목록·이미지·mp4 / 비우면 사용 안 함)<input id="pYt" placeholder="https://..."></label>
       <div class="row" style="grid-template-columns:1fr auto auto"><input id="pPlN" placeholder="저장할 이름"><button class="alt" id="pPlAdd">저장</button><button class="alt" id="pPlDel">삭제</button></div>
-      <div class="row" style="grid-template-columns:1fr 1fr"><label>흐림 <b id="vBl"></b><input id="pBl" type="range" min="0" max="80"></label><label>밝기 <b id="vDm"></b><input id="pDm" type="range" min="0.1" max="1" step="0.05"></label><label>채도 <b id="vSat"></b><input id="pSat" type="range" min="0" max="2" step="0.1"></label><label>볼륨 <b id="vVol"></b><input id="pVol" type="range" min="0" max="100"></label><label>시계 카드 <b id="vCa"></b><input id="pCa" type="range" min="0" max="0.8" step="0.05"></label></div>
-     </div>
+      <div class="row2"><label>시계 표시<select id="pStyle"><option value="flip">플립</option><option value="plain">미니멀</option></select></label><label>시간제<select id="p12"><option value="0">24시간</option><option value="1">12시간</option></select></label></div>
+      <div class="row2"><label>흐림 <b id="vBl"></b><input id="pBl" type="range" min="0" max="80"></label><label>밝기 <b id="vDm"></b><input id="pDm" type="range" min="0.1" max="1" step="0.05"></label><label>채도 <b id="vSat"></b><input id="pSat" type="range" min="0" max="2" step="0.1"></label><label>볼륨 <b id="vVol"></b><input id="pVol" type="range" min="0" max="100"></label><label>시계 카드 <b id="vCa"></b><input id="pCa" type="range" min="0" max="0.8" step="0.05"></label></div>
     </div>
     <button class="go" id="pGo">공부 시작</button><button class="alt" id="pResume" hidden>이어서 하기</button><button class="alt" id="pReset" hidden>초기화</button><button class="alt" id="pClock">시계만 보기</button>
   </div></div>
@@ -888,7 +925,7 @@ function closeStudy(){
 }
 $("#focusBtn").onclick=openStudy;
 $("#sClose").onclick=closeStudy;
-$("#sFull").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():$("#study").requestFullscreen()}catch(e){}};
+$("#sFull").onclick=()=>{if(window.studyon&&studyon.fullscreen)studyon.fullscreen();else{try{document.fullscreenElement?document.exitFullscreen():$("#study").requestFullscreen()}catch(e){}}};
 if(!document.documentElement.requestFullscreen)$("#sFull").hidden=true;
 
 /* 조작 중이 아니면 UI 숨김 */
@@ -1260,13 +1297,13 @@ async function emailAuth(up){authMsg("");const em=$("#auEmail").value.trim(),pw=
  if(!await fbInit())return;try{const a=firebase.auth();up?await a.createUserWithEmailAndPassword(em,pw):await a.signInWithEmailAndPassword(em,pw)}catch(e){authMsg(errKo(e))}}
 
 /* ===== v2: 계정·설정·학습 기능 ===== */
-const ROLE_CODES={dev:"01.09",tester:"01.08"};
+const ROLE_CODES={dev:"0000",tester:"0001"};const ADMIN_EMAIL="dohyun1.kr@gmail.com";const isAdmin=()=>!!(fbUser&&(fbUser.email||"").toLowerCase()===ADMIN_EMAIL);
 const eh=escapeHtml;
 const ACC={indigo:["#5b5ce2","#3f8cff"],blue:["#2563eb","#38bdf8"],green:["#16a34a","#22c1c3"],pink:["#db2777","#a855f7"],orange:["#ea580c","#f59e0b"],teal:["#0d9488","#38bdf8"]};
 const BGS={none:"",aurora:"linear-gradient(135deg,#dfe7ff,#f3e8ff 50%,#dbf4ff)",sunset:"linear-gradient(135deg,#ffe1ec,#fff0d9 55%,#e6e0ff)",mint:"linear-gradient(135deg,#d9fbea,#e0f2ff)"};
 function fixState(){
- state.ttg=state.ttg||{p:8,d:5};if(!state.ttc||typeof state.ttc!=="object")state.ttc={};delete state.ttc.p;delete state.ttc.d;state.plan.r=999;if(state.dev)state.role="dev";state.profile=state.profile||{nick:"",bio:"",goal:""};state.role=state.role||"";state.plist=state.plist||[];state.sub=state.sub||{};
- state.ui=Object.assign({accent:"indigo",dark:false,bg:"none",bgUrl:"",clock:"flip",h12:false,goal:120},state.ui||{});
+ state.ttg=state.ttg||{p:8,d:5};state.cmemo=state.cmemo||{};if(!state.ttc||typeof state.ttc!=="object")state.ttc={};delete state.ttc.p;delete state.ttc.d;state.plan.r=999;if(state.dev)state.role="dev";state.profile=state.profile||{nick:"",bio:"",goal:""};state.role=state.role||"";state.plist=state.plist||[];state.sub=state.sub||{};
+ state.ui=Object.assign({accent:"indigo",dark:false,bg:"none",bgUrl:"",clock:"flip",h12:false,goal:120,neon:true,compact:false},state.ui||{});
  state.yt=Object.assign({url:"",blur:30,dim:.6,sat:1.4,vol:50,card:.35},state.yt||{});
 }
 fixState();
@@ -1274,7 +1311,7 @@ function applyUi(){
  const u=state.ui,a=ACC[u.accent]||ACC.indigo,r=document.documentElement;
  r.style.setProperty("--primary",a[0]);r.style.setProperty("--primary2",a[1]);
  if(u.dark)r.setAttribute("data-dark","");else r.removeAttribute("data-dark");
- document.documentElement.toggleAttribute("data-pblur",!!(state.dev&&u.blurInfo));
+ document.documentElement.toggleAttribute("data-pblur",!!(state.dev&&u.blurInfo));document.documentElement.toggleAttribute("data-noneon",u.neon===false);document.documentElement.toggleAttribute("data-compact",!!u.compact);
  const bg=(state.role||state.dev)?(u.bgUrl?`url("${u.bgUrl.replace(/"/g,"")}") center/cover fixed`:BGS[u.bg]||""):"";
  document.body.style.background=bg;
  $("#study").classList.toggle("plain",u.clock==="plain");
@@ -1287,7 +1324,11 @@ function listenCloud(){
  firebase.database().ref("studyflow/"+fbUser.uid).on("value",sn=>{const r=sn.val();if(!r||!(r.at>(state.at||0)+800))return;
   Object.assign(state,{tasks:[],grades:[],events:[],history:{},study:{},sub:{},tt:{}},r);fixState();lastH=hash();subjects=["전체",...state.subjects];$("#memo").value=state.memo||"";_save();applyUi();render();renderAuthBar();syncMsg="다른 기기의 변경을 불러왔어요"});
 }
-setInterval(()=>{if(fbUser&&cloudReady)listenCloud()},1500);
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const maskId=n=>n.slice(0,2)+"*".repeat(Math.max(1,n.length-2));
+let idxDone=false;
+async function indexEmail(){if(idxDone||!fbUser)return;idxDone=true;try{const em=(fbUser.email||"").toLowerCase(),nm=fbUser.displayName;if(!em||/@studyon\.id$/.test(em)||!nm)return;const r=firebase.database().ref("emails/"+await sha(em));if(!(await r.get()).exists())await r.set({uid:fbUser.uid,n:maskId(nm)});if(!state.acct||state.acct.e!==em){state.acct={e:em,p:fbUser.providerData[0]?fbUser.providerData[0].providerId:""};save()}}catch(e){}}
+setInterval(()=>{if(fbUser&&cloudReady){listenCloud();indexEmail()}},1500);
 function authMsg(t,ok){const e=$("#auMsg");e.textContent=t;e.style.color=ok?"#2f6fe0":""}
 function errKo(e){const m={"auth/invalid-credential":"아이디 또는 비밀번호가 맞지 않아요.","auth/user-not-found":"가입된 계정이 없어요.","auth/wrong-password":"비밀번호가 맞지 않아요.","auth/email-already-in-use":"이미 가입된 이메일이에요.","auth/weak-password":"비밀번호는 6자 이상이어야 해요.","auth/invalid-email":"이메일 형식을 확인해 주세요.","auth/popup-closed-by-user":"로그인 창이 닫혔어요.","auth/unauthorized-domain":"이 주소가 Firebase 승인 도메인에 없어요.","auth/network-request-failed":"네트워크 오류예요. 연결을 확인해 주세요.","auth/too-many-requests":"시도가 너무 많아요. 잠시 후 다시 해 주세요.","auth/configuration-not-found":"Firebase Authentication이 아직 켜지지 않았어요.","PERMISSION_DENIED":"데이터베이스 규칙을 게시해 주세요."};return m[e.code]||("로그인 실패: "+(e.code||e.message))}
 const nickEmail=n=>"u"+[...new TextEncoder().encode(n.toLowerCase())].map(b=>b.toString(16).padStart(2,"0")).join("")+"@studyon.id";
@@ -1296,10 +1337,10 @@ let auMode="login";
 function setAuMode(m){
  auMode=m;$("#auForm").dataset.m=m;
  $("#auForm").querySelectorAll("[data-for]").forEach(e=>e.hidden=!e.dataset.for.split(" ").includes(m));
- $("#auTitle").textContent={login:"다시 오신 걸 환영해요",signup:"새 계정 만들기",reset:"비밀번호 찾기",find:"가입 정보 확인"}[m];
- $("#auIdL").textContent={login:"아이디 또는 이메일",reset:"가입한 이메일",find:"아이디"}[m]||"";
- $("#auIn").textContent={login:"로그인",signup:"회원가입",reset:"재설정 메일 보내기",find:"가입 정보 확인"}[m];
- $("#auLinks").innerHTML=m==="login"?'계정이 없나요? <button class="lnk" data-m="signup">회원가입</button> · <button class="lnk" data-m="find">가입 정보 확인</button>':'<button class="lnk" data-m="login">← 로그인으로</button>';
+ $("#auTitle").textContent={login:"다시 오신 걸 환영해요",signup:"새 계정 만들기",reset:"비밀번호 찾기",find:"아이디 찾기"}[m];
+ $("#auIdL").textContent={login:"아이디 또는 이메일",reset:"가입한 이메일",find:"가입한 이메일"}[m]||"";
+ $("#auIn").textContent={login:"로그인",signup:"회원가입",reset:"재설정 메일 보내기",find:"아이디 찾기"}[m];
+ $("#auLinks").innerHTML=m==="login"?'계정이 없나요? <button class="lnk" data-m="signup">회원가입</button> · <button class="lnk" data-m="find">아이디 찾기</button>':'<button class="lnk" data-m="login">← 로그인으로</button>';
  $("#auLinks").querySelectorAll("button").forEach(b=>b.onclick=()=>setAuMode(b.dataset.m));
  authMsg("");
 }
@@ -1318,14 +1359,14 @@ async function authSubmit(){
    await a.setPersistence(LOC);state.profile.nick=n;
    const c=await a.createUserWithEmailAndPassword(mail||nickEmail(n),pw);
    await c.user.updateProfile({displayName:n});
-   await db.ref("nicknames/"+n.toLowerCase()).set({uid:c.user.uid,m:mail?maskMail(mail):"아이디 계정(이메일 없음)"});
+   await db.ref("nicknames/"+n.toLowerCase()).set({uid:c.user.uid,m:mail?maskMail(mail):"아이디 계정(이메일 없음)"});if(mail)await db.ref("emails/"+await sha(mail.toLowerCase())).set({uid:c.user.uid,n:maskId(n)});
    renderAuthBar();
   }else if(m==="reset"){
    const e=$("#auEmail").value.trim();if(!e.includes("@"))return authMsg("가입한 이메일을 입력해 주세요. (아이디 계정은 재설정 메일을 보낼 수 없어요)");
    await a.sendPasswordResetEmail(e);authMsg("재설정 메일을 보냈어요. 스팸함도 확인해 주세요.",true);
   }else{
-   const n=$("#auEmail").value.trim().toLowerCase();if(!n)return authMsg("아이디을 입력해 주세요.");
-   const v=(await db.ref("nicknames/"+n).get()).val();authMsg(v?`"${n}" 계정: ${v.m}`:"해당 아이디의 계정이 없어요.",!!v);
+   const em=$("#auEmail").value.trim().toLowerCase();if(!em.includes("@"))return authMsg("가입한 이메일을 입력해 주세요.");
+   const v=(await db.ref("emails/"+await sha(em)).get()).val();authMsg(v?"가입한 아이디: "+v.n:"이 이메일로 가입한 아이디를 찾지 못했어요.",!!v);
   }
  }catch(e){authMsg(errKo(e))}
 }
@@ -1336,18 +1377,19 @@ let acctOpen=false;
 const dn=()=>(fbUser&&fbUser.displayName)||state.profile.nick||"사용자";
 const GLOGO='<svg class="gl" width="15" height="15" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.6-5.9c-2.1 1.4-4.8 2.3-7.9 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 function renderAuthBar(){
- const el=$("#myacct");el.classList.toggle("open",acctOpen);
+ const el=$("#myacct");el.classList.toggle("open",acctOpen);if(fbUser&&state.dev&&!isAdmin()){state.dev=false;if(state.role==="dev")state.role=""}
  if(!fbUser){el.innerHTML='<button class="acct-login" onclick="showAuth()">로그인</button>';return}
  const u=fbUser,g=u.providerData.some(p=>p.providerId==="google.com"),syn=/@studyon\.id$/.test(u.email||""),sc=state.school,LV={elem:"초등",mid:"중등",high:"고등",univ:"대학"};
  const role=state.dev?"dev":state.role,rc=role==="dev"?"dev":role==="tester"?"tester":"",nm=sc.nm||dn();
  const info=state.ui.hideInfo?"":[sc.name,LV[state.level],sc.grade?sc.grade+"학년":"",sc.cls?sc.cls+"반":""].filter(Boolean).join(" · ");
  const md=u.metadata||{},fd=t=>t?new Date(t).toLocaleDateString("ko-KR"):"-";
- el.innerHTML=`<button class="acct-h" aria-expanded="${acctOpen}" onclick="toggleAcct()"><span class="av pv">${eh(nm).slice(0,1)}</span><span class="an"><b class="pv">${eh(nm)}</b><small class="pv">${eh(info||"설정에서 학교 정보를 입력해 보세요")}</small></span><span class="chev">⌄</span></button><div class="acct-b"><div class="acct-in"><div class="em">${g?GLOGO:'<span class="eic">✉</span>'}<span class="pv" title="${eh(u.email||"")}">${syn?"아이디 계정":eh(u.email||"")}</span></div><dl><dt>아이디</dt><dd class="pv">${eh(dn())}</dd><dt>로그인</dt><dd>${g?"Google":syn?"아이디":"이메일"}</dd><dt>목표</dt><dd>${eh(state.profile.goal||"-")}</dd><dt>가입일</dt><dd>${fd(md.creationTime)}</dd><dt>동기화</dt><dd>${eh(syncMsg||"자동")}</dd></dl><div class="r"><button onclick="goView('settings')">계정 설정</button><button onclick="logout()">로그아웃</button></div></div></div>`;
+ el.innerHTML=`<button class="acct-h" aria-expanded="${acctOpen}" onclick="toggleAcct()"><span class="av pv">${eh(nm).slice(0,1)}</span><span class="an"><b class="pv">${eh(nm)}</b><small class="pv">${eh(info||"설정에서 학교 정보를 입력해 보세요")}</small></span><span class="chev">⌄</span></button><div class="acct-b"><div class="acct-in"><div class="em ${rc}">${g?GLOGO:'<span class="eic">✉</span>'}<span class="pv" title="${eh(u.email||"")}">${syn?"아이디 계정":eh(u.email||"")}</span></div><dl><dt>아이디</dt><dd class="pv">${eh(dn())}</dd><dt>로그인</dt><dd>${g?"Google":syn?"아이디":"이메일"}</dd><dt>목표</dt><dd>${eh(state.profile.goal||"-")}</dd><dt>가입일</dt><dd>${fd(md.creationTime)}</dd><dt>동기화</dt><dd>${eh(syncMsg||"자동")}</dd></dl><div class="r"><button onclick="goView('settings')">계정 설정</button><button onclick="logout()">로그아웃</button></div></div></div>`;
 }
 function toggleAcct(){acctOpen=!acctOpen;const e=$("#myacct");e.classList.toggle("open",acctOpen);e.querySelector(".acct-h").setAttribute("aria-expanded",acctOpen)}
 const secH=(t,b)=>`<div class="set-sec"><h4>${t}</h4>${b}</div>`;
 let stTab="profile",updS=null,appVer="";
 function toast(t){const e=$("#stMsg");if(!e)return;e.textContent=t||"저장됨";clearTimeout(e._t);e._t=setTimeout(()=>{e.textContent=""},2000)}
+const ICO={profile:"👤",school:"🏫",look:"🎨",study:"📚",wx:"🌤️",secure:"🔒",privacy:"🛡️",app:"ℹ️",beta:"🧪",dev:"🛠️"};
 const SET_TABS=[["profile","프로필"],["school","학교 · 과목"],["look","화면 · 디자인"],["study","학습"],["wx","날씨 · 위치"],["secure","보안"],["privacy","개인정보"],["app","앱 정보"]];
 async function geoSearch(q){const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=5&language=ko&format=json");return (await r.json()).results||[]}
 async function ipLoc(){const j=await (await fetch("https://ipwho.is/")).json();if(!j.success)throw 0;return{lat:j.latitude,lon:j.longitude,name:[j.city,j.region].filter(Boolean).join(" ")}}
@@ -1364,17 +1406,22 @@ function renderSettings(){
  const op=(o,c)=>Object.entries(o).map(([k,v])=>`<option value="${k}" ${String(c)===k?"selected":""}>${v}</option>`).join("");
  const row=(t,d,c)=>`<div class="sr"><div class="sl"><b>${t}</b>${d?`<small>${d}</small>`:""}</div><div class="sc">${c}</div></div>`;
  const P={};
+ const tabs=[...SET_TABS];if(state.role||state.dev)tabs.push(["beta","베타 실험실"]);if(state.dev&&isAdmin())tabs.push(["dev","개발 도구"]);if(!tabs.some(t=>t[0]===stTab))stTab="profile";
+ const hasPw=!!(fbUser&&fbUser.providerData.some(p=>p.providerId==="password"));
  P.profile=row("아이디","로그인에 쓰는 이름이에요",`<input id="sNick" maxlength="12" value="${eh(dn())}">`)+row("이름","사이드바 계정 카드에 표시돼요",`<input id="sNm" value="${eh(sc.nm||"")}" placeholder="내 이름">`)+row("번호","",`<input id="sNo" type="number" min="1" max="60" value="${eh(sc.no||"")}">`)+row("한 줄 소개","",`<input id="sBio" maxlength="40" value="${eh(p.bio||"")}">`)+row("학습 목표","",`<input id="sGoal" maxlength="40" value="${eh(p.goal||"")}" placeholder="예: 기말고사 평균 90점">`);
  P.school=row("학교급","",`<select id="stLv">${op(L,state.level)}</select>`)+row("학교 이름","",`<input id="stSch" value="${eh(sc.name)}" placeholder="예: 인천중학교">`)+row("학년","",`<select id="stGr">${go(state.level,sc.grade)}</select>`)+row("반","",`<input id="stCl" type="number" min="1" max="30" value="${eh(sc.cls||"")}">`)+`<div class="sr col"><div class="sl"><b>과목</b><small>눌러서 선택하고 순서를 정해요</small></div><div class="subpick" id="subPick"></div><button class="btn" id="subApply" style="justify-self:start">과목 적용</button></div>`;
  P.look=row("포인트 색","버튼·카드·그라데이션 색이 모두 바뀌어요",`<div class="sw">${Object.entries(ACC).map(([k,a])=>`<button type="button" class="swb ${u.accent===k?"on":""}" data-a="${k}" style="background:linear-gradient(135deg,${a[0]},${a[1]})" aria-label="${k} 색"></button>`).join("")}</div>`)+row("화면 모드","다크 모드는 화면 전체가 어두워져요",`<select id="sDark">${op({0:"라이트",1:"다크"},u.dark?"1":"0")}</select>`)+row("할 일 체크 위치","",`<select id="stCk">${op({l:"왼쪽",r:"오른쪽"},state.chk==="r"?"r":"l")}</select>`)+row("공부 시계","",`<select id="sClock">${op({flip:"플립",plain:"미니멀"},u.clock)}</select>`)+row("시간제","",`<select id="s12">${op({0:"24시간",1:"12시간"},u.h12?"1":"0")}</select>`)+(pro?row("배경 프리셋","테스터·개발자 전용",`<select id="sBg">${op({none:"기본",aurora:"오로라",sunset:"선셋",mint:"민트"},u.bg)}</select>`)+row("배경 이미지 링크","테스터·개발자 전용",`<input id="sBgUrl" value="${eh(u.bgUrl||"")}" placeholder="https://...">`):"");
  P.study=row("하루 목표 (분)","AI 코치가 이 목표를 기준으로 추천해요",`<input id="sGoalM" type="number" min="10" max="900" value="${u.goal}">`)+row("기본 집중 (분)","",`<input id="sF" type="number" min="1" max="180" value="${pl.f}">`)+row("기본 휴식 (분)","",`<input id="sB" type="number" min="1" max="60" value="${pl.b}">`);
  const wx=state.wx;
  P.wx=row("날씨·기온 표시","",`<select id="stWx">${op({0:"끄기",1:"켜기"},wx.on?"1":"0")}</select>`)+row("현재 위치",wx.lat?eh(wx.name||wx.lat+", "+wx.lon):"아직 설정하지 않았어요",`<button class="btn" id="wxAuto">현재 위치로 설정</button>`)+row("지역 검색","도시 이름을 입력해 설정해요",`<div class="inl"><input id="wxQ" placeholder="예: 인천"><button class="btn" id="wxGo">검색</button></div>`)+`<div class="wxres" id="wxRes"></div>`;
- P.secure=row("새 비밀번호","",`<div class="inl"><input id="sNewPw" type="password" placeholder="6자 이상"><button class="btn" id="sPwBtn">변경</button></div>`)+row("비밀번호 재설정 메일","이메일 계정에서 사용할 수 있어요",`<button class="alt" id="sMail">메일 보내기</button>`)+row("로그아웃","이 기기에서 로그아웃해요",`<button class="alt" id="sOut">로그아웃</button>`)+(state.dev||state.role?row("개발자·테스터 모드","",`<button class="alt" id="sRoff">모드 해제</button>`):"");
- P.privacy=(state.dev?row("개인정보 블러 (개발자)","이름·아이디·이메일·학교 정보를 모든 화면에서 흐리게 가려요",`<select id="sBlur">${op({0:"끄기",1:"켜기"},u.blurInfo?"1":"0")}</select>`):"")+row("사이드바에 학교 정보 표시","계정 카드의 학교·학년·반 줄이에요",`<select id="sHide">${op({0:"표시",1:"숨김"},u.hideInfo?"1":"0")}</select>`)+row("내 데이터 내보내기","JSON 파일로 저장해요",`<button class="alt" id="sExp">내보내기</button>`)+row("기록 모두 삭제","할 일·공부 기록·내신·일정·시간표",`<button class="alt danger" id="sWipe">삭제</button>`)+row("계정 삭제","계정과 클라우드 기록이 영구 삭제돼요",`<button class="alt danger" id="sDel">계정 삭제</button>`);
+ P.secure=(hasPw?row("현재 비밀번호","변경하려면 먼저 현재 비밀번호를 입력해요",`<input id="sCurPw" type="password" autocomplete="current-password">`)+row("새 비밀번호","6자 이상",`<div class="inl"><input id="sNewPw" type="password" autocomplete="new-password"><button class="btn" id="sPwBtn">변경</button></div>`):row("비밀번호","구글 계정은 구글에서 비밀번호를 관리해요",""))+row("비밀번호 재설정 메일","이메일 계정에서 사용할 수 있어요",`<button class="alt" id="sMail">메일 보내기</button>`)+row("로그아웃","이 기기에서 로그아웃해요",`<button class="alt" id="sOut">로그아웃</button>`)+(state.dev||state.role?row("개발자·테스터 모드","",`<button class="alt" id="sRoff">모드 해제</button>`):"");
+ P.privacy=(state.dev?row("개인정보 블러 (개발자)","이름·아이디·이메일·학교 정보를 모든 화면에서 흐리게 가려요",`<select id="sBlur">${op({0:"끄기",1:"켜기"},u.blurInfo?"1":"0")}</select>`):"")+row("사이드바에 학교 정보 표시","계정 카드의 학교·학년·반 줄이에요",`<select id="sHide">${op({0:"표시",1:"숨김"},u.hideInfo?"1":"0")}</select>`)+row("기록 모두 삭제","할 일·공부 기록·내신·일정·시간표",`<button class="alt danger" id="sWipe">삭제</button>`)+row("계정 삭제","계정과 클라우드 기록이 영구 삭제돼요",`<button class="alt danger" id="sDel">계정 삭제</button>`);
+
+ P.beta=row("네온 효과","개발자·테스터 이메일의 빛나는 효과",`<select id="sNeon">${op({1:"켜기",0:"끄기"},u.neon===false?"0":"1")}</select>`)+row("컴팩트 UI","여백을 줄여 한 화면에 더 많이 보여요 (베타)",`<select id="sCompact">${op({0:"끄기",1:"켜기"},u.compact?"1":"0")}</select>`)+row("실험 기능","새 기능이 나오면 여기서 먼저 써 볼 수 있어요","");
+ P.dev=row("내 계정 정보","UID·이메일·로그인 방식 등",`<button class="alt" id="dvInfo">불러오기</button>`)+`<div class="wxres" id="dvInfoBox"></div>`+row("데이터 찾기","키나 값으로 내 데이터를 찾아요",`<div class="inl"><input id="dvQ" placeholder="예: 수학"><button class="btn" id="dvFind">찾기</button></div>`)+`<div class="wxres" id="dvRes"></div>`+row("전체 사용자","아이디·학교·최근 수정 시간을 불러와요",`<button class="alt" id="dvUsers">사용자 불러오기</button>`)+`<div class="wxres" id="dvUL"></div><div class="sr col" id="dvEd" hidden><div class="sl"><b id="dvEdT">데이터 편집</b><small>JSON을 고친 뒤 저장해요. 비밀번호는 직접 못 바꾸고 재설정 메일로 바꿔요.</small></div><textarea id="dvJson" class="dvj" spellcheck="false"></textarea><div class="r2"><button class="btn" id="dvSave">저장</button><button class="alt" id="dvMail">비밀번호 재설정 메일</button></div></div>`;
  const us=updS||{};
  P.app=row("현재 버전",`<span id="verTxt" class="verbtn" role="button" tabindex="0">${appVer?"v"+appVer:"웹 버전"}</span>`,`<button class="alt" id="uChk" ${window.studyon?"":"disabled"}>업데이트 확인</button>`)+`<div class="sr" id="codeRow" hidden><div class="sl"><b>코드 입력</b></div><div class="sc"><div class="inl"><input id="codeIn" type="password" autocomplete="off" placeholder="코드"><button class="btn" id="codeGo">확인</button></div></div></div>`+row("업데이트 상태",us.s==="ready"?"새 버전 v"+us.v+"이 준비됐어요":us.s==="progress"?"내려받는 중 "+us.p+"%":us.s==="downloading"?"새 버전 v"+us.v+" 내려받는 중":us.s==="checking"?"확인하는 중이에요":us.s==="error"?"확인에 실패했어요 · "+eh(us.m||""):"최신 상태예요",us.s==="ready"?'<button class="btn" id="uNow">지금 다시 시작</button>':"");
- x.innerHTML=`<div class="section-head"><h3>설정</h3><span class="small" id="stMsg"></span></div><div class="set"><nav class="set-nav">${SET_TABS.map(([k,v])=>`<button data-t="${k}" class="${k===stTab?"on":""}">${v}</button>`).join("")}</nav><div class="set-pane"><h4>${SET_TABS.find(t=>t[0]===stTab)[1]}</h4>${P[stTab]}</div></div>`;
+ x.innerHTML=`<div class="section-head"><h3>설정</h3><span class="small" id="stMsg"></span></div><div class="set"><nav class="set-nav">${tabs.map(([k,v])=>`<button data-t="${k}" class="${k===stTab?"on":""}"><span class="ti">${ICO[k]||"•"}</span>${v}</button>`).join("")}</nav><div class="set-pane"><h4>${tabs.find(t=>t[0]===stTab)[1]}</h4>${P[stTab]}</div></div>`;
  x.querySelectorAll(".set-nav button").forEach(b=>b.onclick=()=>{stTab=b.dataset.t;renderSettings()});
  const on=(id,fn)=>{const e=$(id);if(e)e.onchange=()=>{const r=fn(e.value);save();applyUi();renderAuthBar();render();if(r!==false)toast()}};
  on("#sNick",v=>{const n=v.trim();state.profile.nick=n;if(n&&fbUser)fbUser.updateProfile({displayName:n}).then(renderAuthBar).catch(()=>{})});
@@ -1393,18 +1440,26 @@ function renderSettings(){
  if($("#wxAuto"))$("#wxAuto").onclick=wxAsk;
  if($("#wxGo"))$("#wxGo").onclick=async()=>{const q=$("#wxQ").value.trim();if(!q)return;try{const r=await geoSearch(q);$("#wxRes").innerHTML=r.length?r.map((a,i)=>`<button class="alt" data-i="${i}">${eh([a.name,a.admin1,a.country].filter(Boolean).join(", "))}</button>`).join(""):'<div class="empty" style="padding:10px">검색 결과가 없어요.</div>';$("#wxRes").querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=r[+b.dataset.i];wxSet({lat:a.latitude,lon:a.longitude,name:[a.name,a.admin1].filter(Boolean).join(" ")})})}catch(e){toast("검색에 실패했어요. 인터넷 연결을 확인해 주세요.")}};
  if($("#wxQ"))$("#wxQ").onkeydown=e=>{if(e.key==="Enter")$("#wxGo").click()};
- if($("#sPwBtn"))$("#sPwBtn").onclick=()=>{const pw=$("#sNewPw").value;if(!fbUser)return;if(pw.length<6)return toast("6자 이상 입력해 주세요.");fbUser.updatePassword(pw).then(()=>toast("비밀번호를 바꿨어요.")).catch(e=>toast(e.code==="auth/requires-recent-login"?"보안을 위해 다시 로그인한 뒤 시도해 주세요.":errKo(e)))};
+ if($("#sPwBtn"))$("#sPwBtn").onclick=async()=>{const cur=$("#sCurPw").value,nw=$("#sNewPw").value;if(!fbUser)return;if(!cur||nw.length<6)return toast("현재 비밀번호와 6자 이상의 새 비밀번호를 입력해 주세요.");try{await fbUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(fbUser.email,cur));await fbUser.updatePassword(nw);$("#sCurPw").value=$("#sNewPw").value="";toast("비밀번호를 바꿨어요.")}catch(e){toast(errKo(e))}};
  if($("#sMail"))$("#sMail").onclick=()=>{if(!fbUser||/@studyon\.id$/.test(fbUser.email||""))return toast("아이디 계정은 이메일이 없어 메일을 보낼 수 없어요.");firebase.auth().sendPasswordResetEmail(fbUser.email).then(()=>toast("재설정 메일을 보냈어요.")).catch(e=>toast(errKo(e)))};
  if($("#sOut"))$("#sOut").onclick=logout;
  if($("#sRoff"))$("#sRoff").onclick=()=>{state.dev=false;state.role="";save();applyUi();render();renderAuthBar()};
  on("#sHide",v=>{state.ui.hideInfo=v==="1"});on("#sBlur",v=>{state.ui.blurInfo=v==="1"});
- if($("#sExp"))$("#sExp").onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="studyon-backup.json";a.click()};
  if($("#sWipe"))$("#sWipe").onclick=()=>{if(!confirm("할 일·공부 기록·내신·일정·시간표를 모두 지울까요?"))return;Object.assign(state,{tasks:[],grades:[],events:[],history:{},study:{},sub:{},tt:{},ttc:{}});save();render();toast("모두 지웠어요.")};
  if($("#sDel"))$("#sDel").onclick=async()=>{if(!fbUser||!confirm("계정과 모든 기록을 영구 삭제할까요? 되돌릴 수 없어요."))return;try{const uid=fbUser.uid,n=(fbUser.displayName||"").toLowerCase();await firebase.database().ref("studyflow/"+uid).remove();if(n)await firebase.database().ref("nicknames/"+n).remove().catch(()=>{});await fbUser.delete();[KEY,KEY+"_backup",AUK].forEach(k=>localStorage.removeItem(k));dirty=false;location.reload()}catch(e){toast(e.code==="auth/requires-recent-login"?"보안을 위해 다시 로그인한 뒤 시도해 주세요.":errKo(e))}};
+ on("#sNeon",v=>{state.ui.neon=v==="1"});on("#sCompact",v=>{state.ui.compact=v==="1"});
+ if($("#dvInfo")){let all={},cur=null;const fmt=o=>JSON.stringify(o,null,1);
+  $("#dvInfo").onclick=()=>{const u=fbUser;$("#dvInfoBox").innerHTML=[["UID",u.uid],["이메일",u.email],["이메일 인증",u.emailVerified?"예":"아니오"],["로그인 방식",u.providerData.map(p=>p.providerId).join(", ")],["가입",u.metadata.creationTime],["마지막 로그인",u.metadata.lastSignInTime]].map(([a,b])=>`<div class="kv"><b>${a}</b><span>${eh(String(b||"-"))}</span></div>`).join("")};
+  const walk=(o,pth,q,out)=>{for(const k in o){const v=o[k],pp=pth+"/"+k,obj=v&&typeof v==="object";if(k.toLowerCase().includes(q)||(!obj&&String(v).toLowerCase().includes(q)))out.push([pp,obj?"{…}":String(v)]);if(obj&&out.length<60)walk(v,pp,q,out)}};
+  $("#dvFind").onclick=()=>{const q=$("#dvQ").value.trim().toLowerCase(),out=[];if(!q)return;walk(JSON.parse(JSON.stringify(state)),"",q,out);$("#dvRes").innerHTML=out.length?out.slice(0,60).map(([a,b])=>`<div class="kv"><b>${eh(a)}</b><span>${eh(b.slice(0,80))}</span></div>`).join(""):'<div class="empty" style="padding:10px">결과가 없어요.</div>'};
+  $("#dvUsers").onclick=async()=>{try{all=(await firebase.database().ref("studyflow").get()).val()||{};$("#dvUL").innerHTML=Object.entries(all).map(([uid,d])=>`<div class="kv"><b>${eh((d.profile&&d.profile.nick)||(d.acct&&d.acct.e)||uid.slice(0,8))}</b><span>${eh((d.school&&d.school.name)||"-")} · ${d.at?new Date(d.at).toLocaleString("ko-KR"):"-"} <button class="alt" data-u="${eh(uid)}">열기</button></span></div>`).join("")||'<div class="empty" style="padding:10px">사용자가 없어요.</div>';
+   $("#dvUL").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{cur=b.dataset.u;$("#dvEd").hidden=false;$("#dvJson").value=fmt(all[cur]);$("#dvEdT").textContent="데이터 편집 · "+cur.slice(0,8)})}catch(e){toast(errKo(e))}};
+  $("#dvSave").onclick=async()=>{if(!cur)return;try{const o=JSON.parse($("#dvJson").value);o.at=Date.now();await firebase.database().ref("studyflow/"+cur).set(o);toast("저장했어요")}catch(e){toast("JSON 형식을 확인해 주세요")}};
+  $("#dvMail").onclick=()=>{const em=cur&&all[cur]&&all[cur].acct&&all[cur].acct.e;if(!em)return toast("이 사용자의 이메일 정보가 없어요");firebase.auth().sendPasswordResetEmail(em).then(()=>toast("재설정 메일을 보냈어요")).catch(e=>toast(errKo(e)))}}
  const openCode=()=>{$("#codeRow").hidden=false;$("#codeIn").focus()};
  if($("#verTxt")){$("#verTxt").onclick=openCode;$("#verTxt").onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openCode()}}
  const goCode=()=>{const c=$("#codeIn").value.trim();$("#codeIn").value="";
-  if(c===ROLE_CODES.dev){state.dev=true;state.role="dev";toast("개발자 모드를 켰어요.")}
+  if(c===ROLE_CODES.dev){if(!isAdmin()){toast("개발자 모드는 지정된 계정에서만 쓸 수 있어요.");return}state.dev=true;state.role="dev";toast("개발자 모드를 켰어요.")}
   else if(c===ROLE_CODES.tester){state.dev=false;state.role="tester";toast("테스터 모드를 켰어요.")}
   else{toast("코드가 맞지 않아요.");return}
   save();applyUi();renderAuthBar();renderSettings()};
@@ -1424,13 +1479,18 @@ function renderSubjects(){
 }
 function delSub(i){if(state.subjects.length<2||!confirm(`"${state.subjects[i]}" 과목을 삭제할까요? (할 일은 남아요)`))return;state.subjects.splice(i,1);subjects=["전체",...state.subjects];filter="전체";render()}
 const SPC=["","#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
+function subjHue(n){let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h}
+function ttPop(){let p=$("#ttPop");if(!p){p=document.createElement("div");p.id="ttPop";p.className="ttpop";p.hidden=true;document.body.appendChild(p);document.addEventListener("click",e=>{if(!p.hidden&&!p.contains(e.target)&&!e.target.closest(".tcell"))p.hidden=true})}return p}
 function renderTT(){
  const x=$("#extra"),c=state.ttg,D=["월","화","수","목","금","토","일"].slice(0,c.d),dev=state.dev||state.role==="dev";
  let h="<div></div>"+D.map(d=>`<div class="h">${d}</div>`).join("");
- for(let p=1;p<=c.p;p++){h+=`<div class="h">${p}</div>`;for(let d=0;d<c.d;d++){const k=d+"-"+p,v=state.tt[k]||"",l=!v||state.subjects.includes(v)?state.subjects:[...state.subjects,v],co=state.ttc[k];
-  h+=`<div class="tc"><select data-k="${k}" class="${co?"sp":""}" ${co?`style="--sp:${co}"`:""} aria-label="${D[d]} ${p}교시"><option value=""></option>${l.map(o=>`<option ${v===o?"selected":""}>${eh(o)}</option>`).join("")}</select><button class="cdot" data-c="${k}" ${co?`style="--sp:${co}"`:""} aria-label="중요 수업 색상"></button></div>`}}
- x.innerHTML=`<div class="section-head"><h3>시간표</h3>${dev?'<div class="cal-nav"><button id="tP1">교시 +</button><button id="tP0">교시 −</button><button id="tD1">요일 +</button><button id="tD0">요일 −</button></div>':'<span class="small">● 점을 눌러 중요한 수업 색상 · 칸을 눌러 과목 선택</span>'}</div><div class="tt" style="grid-template-columns:34px repeat(${c.d},minmax(0,1fr))">${h}</div>`;
- x.querySelectorAll(".tt select").forEach(e=>e.onchange=()=>{if(e.value)state.tt[e.dataset.k]=e.value;else delete state.tt[e.dataset.k];save();renderSide()});
+ for(let p=1;p<=c.p;p++){h+=`<div class="h">${p}</div>`;for(let d=0;d<c.d;d++){const k=d+"-"+p,v=state.tt[k]||"",co=state.ttc[k];
+  h+=`<div class="tc"><button class="tcell ${v?"has":""}" data-k="${k}" ${v?`style="--h:${subjHue(v)}"`:""} aria-label="${D[d]} ${p}교시 ${eh(v||"비어 있음")}">${v?eh(v):"＋"}</button><button class="cdot" data-c="${k}" ${co?`style="--sp:${co}"`:""} aria-label="중요 수업 색상"></button></div>`}}
+ x.innerHTML=`<div class="section-head"><h3>시간표</h3>${dev?'<div class="cal-nav"><button id="tP1">교시 +</button><button id="tP0">교시 −</button><button id="tD1">요일 +</button><button id="tD0">요일 −</button></div>':'<span class="small">칸을 눌러 과목 선택 · ● 점을 눌러 중요 수업 색상</span>'}</div><div class="tt" style="grid-template-columns:34px repeat(${c.d},minmax(0,1fr))">${h}</div>`;
+ x.querySelectorAll(".tcell").forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,pop=ttPop();
+  pop.innerHTML=`<div class="tp-t">과목 선택</div><div class="tp-g">${state.subjects.map(o=>`<button class="tp-c ${state.tt[k]===o?"on":""}" style="--h:${subjHue(o)}" data-v="${eh(o)}">${eh(o)}</button>`).join("")}</div><button class="tp-x" data-v="">비우기</button>`;
+  pop.hidden=false;const r=b.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left))+"px";pop.style.top=Math.max(8,Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6))+"px";
+  pop.querySelectorAll("[data-v]").forEach(q=>q.onclick=()=>{const v=q.dataset.v;if(v)state.tt[k]=v;else delete state.tt[k];save();pop.hidden=true;renderTT();renderSide()})});
  x.querySelectorAll(".cdot").forEach(b=>b.onclick=()=>{const k=b.dataset.c,n=SPC[(SPC.indexOf(state.ttc[k]||"")+1)%SPC.length];if(n)state.ttc[k]=n;else delete state.ttc[k];save();renderTT()});
  if(dev){const ch=(k,v)=>{c[k]=v;save();renderTT();renderSide()};
   $("#tP1").onclick=()=>ch("p",Math.min(12,c.p+1));$("#tP0").onclick=()=>ch("p",Math.max(1,c.p-1));
@@ -1438,18 +1498,27 @@ function renderTT(){
 }
 const HOL={"01-01":"신정","03-01":"삼일절","05-05":"어린이날","06-06":"현충일","08-15":"광복절","10-03":"개천절","10-09":"한글날","12-25":"성탄절"};
 const MEN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+const CPAL=["#6366f1","#3b82f6","#10b981","#f59e0b","#ef4444","#ec4899"];let evC=CPAL[0];
+function evCycle(id){const e=state.events.find(a=>a.id===id);if(!e)return;e.color=CPAL[(CPAL.indexOf(e.color||CPAL[0])+1)%CPAL.length];save();renderCal()}
 function renderCal(){
  const x=$("#extra"),y=cal.getFullYear(),m=cal.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),td=dateKey();
  let c="";for(let i=0;i<first;i++)c+='<div class="c2 e"></div>';
  for(let d=1;d<=days;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),w=(first+d-1)%7,hol=HOL[p2(m+1)+"-"+p2(d)],mn=Math.floor((state.study[k]||0)/60),ev=state.events.filter(e=>e.date===k);
-  c+=`<button class="c2 ${w===0||hol?"su":w===6?"sa":""} ${k===selDay?"sel":""} ${k===td?"today":""}" onclick="selDay='${k}';renderCal()" aria-label="${m+1}월 ${d}일"><b>${d}</b>${hol?`<i class="hl">${hol}</i>`:""}${ev.slice(0,2).map(e=>`<span class="ce">${eh(e.title)}</span>`).join("")}${ev.length>2?`<span class="ce more">+${ev.length-2}</span>`:""}${mn?`<em class="cm">${mn}분</em>`:""}</button>`}
+  c+=`<button class="c2 ${w===0||hol?"su":w===6?"sa":""} ${k===selDay?"sel":""} ${k===td?"today":""}" onclick="selDay='${k}';renderCal()" aria-label="${m+1}월 ${d}일"><b>${d}</b>${state.cmemo[k]?'<i class="cn" title="메모">✎</i>':""}${hol?`<i class="hl">${hol}</i>`:""}${ev.slice(0,2).map(e=>`<span class="ce" style="--c:${e.color||CPAL[0]}">${eh(e.title)}</span>`).join("")}${ev.length>2?`<span class="ce more">+${ev.length-2}</span>`:""}${mn?`<em class="cm">${mn}분</em>`:""}</button>`}
  for(let i=(first+days)%7?7-(first+days)%7:0;i>0;i--)c+='<div class="c2 e"></div>';
  const evs=state.events.filter(e=>e.date===selDay),sm=Math.floor((state.study[selDay]||0)/60);
  x.innerHTML=`<div class="cal2-h"><div class="cal2-t"><b>${p2(m+1)}</b><span>${y}<br>${MEN[m]}</span></div><div class="cal-nav"><button onclick="calMove(-1)" aria-label="이전 달">‹</button><button onclick="calMove(0)">오늘</button><button onclick="calMove(1)" aria-label="다음 달">›</button></div></div>
  <div class="cal2-w">${"일월화수목금토".split("").map((d,i)=>`<span class="${i===0?"su":i===6?"sa":""}">${d}</span>`).join("")}</div><div class="cal2">${c}</div>
- <div class="daybox"><div class="section-head"><h3>${selDay}</h3><span class="small">공부 ${sm}분</span></div><div class="task-list">${evs.map(e=>`<div class="task"><div class="task-body"><div class="task-title">${eh(e.title)}</div></div><button class="delete" onclick="delEv(${e.id})" aria-label="삭제">×</button></div>`).join("")||'<div class="empty" style="padding:12px">일정이 없어요.</div>'}</div><div class="add"><input id="evT" placeholder="일정 또는 시험 (D-day로 표시돼요)"><button id="evAdd">추가</button></div></div>`;
- $("#evAdd").onclick=()=>{const t=$("#evT").value.trim();if(!t)return;state.events.push({id:Date.now(),date:selDay,title:t});save();renderCal()};
+ <div class="daybox"><div class="section-head"><h3>${selDay}</h3><span class="small">공부 ${sm}분</span></div>
+ <div class="task-list">${evs.map(e=>`<div class="task"><button class="ecol" style="background:${e.color||CPAL[0]}" onclick="evCycle(${e.id})" aria-label="색 바꾸기" title="눌러서 색 바꾸기"></button><div class="task-body"><div class="task-title">${eh(e.title)}</div></div><button class="delete" onclick="delEv(${e.id})" aria-label="삭제">×</button></div>`).join("")||'<div class="empty" style="padding:12px">일정이 없어요.</div>'}</div>
+ <div class="cpal">${CPAL.map(k=>`<button class="cp ${k===evC?"on":""}" data-c="${k}" style="background:${k}" aria-label="일정 색"></button>`).join("")}</div>
+ <div class="add"><input id="evT" placeholder="일정 또는 시험 (D-day로 표시돼요)"><button id="evAdd">추가</button></div>
+ <h4 class="sh">메모</h4><textarea id="dayMemo" class="dmemo" placeholder="이 날의 메모를 적어 보세요">${eh(state.cmemo[selDay]||"")}</textarea></div>`;
+ x.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{evC=b.dataset.c;x.querySelectorAll(".cp").forEach(q=>q.classList.toggle("on",q===b))});
+ $("#evAdd").onclick=()=>{const t=$("#evT").value.trim();if(!t)return;state.events.push({id:Date.now(),date:selDay,title:t,color:evC});save();renderCal()};
  $("#evT").onkeydown=e=>{if(e.key==="Enter")$("#evAdd").click()};
+ $("#dayMemo").oninput=e=>{const v=e.target.value;if(v.trim())state.cmemo[selDay]=v;else delete state.cmemo[selDay];save()};
+ $("#dayMemo").onchange=()=>renderCal();
 }
 function renderAI(){
  const x=$("#extra"),today=Math.floor((state.study[dateKey()]||0)/60),goal=state.ui.goal||120,open=state.tasks.filter(t=>!t.done);
@@ -1480,10 +1549,10 @@ function applyYt(){
  if(!u){box.innerHTML="";ytKey="";return}
  if(u===ytKey){const v=box.querySelector("video");if(v){v.volume=y.vol/100;v.muted=!y.vol}return}
  ytKey=u;
- if(id){const q="autoplay=1&controls=0&loop=1&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);
+ if(id){const q="autoplay=1&controls=0&loop=1&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
   const src=id.l?`https://www.youtube-nocookie.com/embed/videoseries?list=${id.l}&${q}`:`https://www.youtube-nocookie.com/embed/${id.v}?playlist=${id.v}&${q}`;
   box.innerHTML=`<iframe src="${src}" allow="autoplay; encrypted-media" title="배경 영상" tabindex="-1"></iframe>`;
-  box.querySelector("iframe").onload=()=>[600,1800,3500].forEach(t=>setTimeout(()=>{ytMsg(state.yt.vol?"unMute":"mute");ytMsg("setVolume",[state.yt.vol])},t));
+  box.querySelector("iframe").onload=()=>[600,1800,3500].forEach(t=>setTimeout(()=>{ytMsg(state.yt.vol?"unMute":"mute");ytMsg("setVolume",[state.yt.vol]);ytMsg("unloadModule",["captions"]);ytMsg("unloadModule",["cc"])},t));
  }else if(/\.(mp4|webm)(\?|$)/i.test(u)){box.innerHTML=`<video src="${eh(u)}" autoplay loop playsinline></video>`;const v=box.querySelector("video");v.volume=y.vol/100;v.muted=!y.vol}
  else if(/^https?:/i.test(u))box.innerHTML=`<img src="${eh(u)}" alt="">`;
  else{box.innerHTML="";st.classList.remove("yt")}
@@ -1524,6 +1593,8 @@ $("#pClock").onclick=()=>{Object.assign(state.ui,{clock:$("#pStyle").value,h12:$
 
 if(window.studyon){studyon.version().then(v=>{appVer=v.v}).catch(()=>{});studyon.onUpdate(d=>{updS=d;const b=$("#updBar");b.hidden=!(d.s==="ready"||d.s==="downloading"||d.s==="progress");$("#updT").textContent=d.s==="ready"?"새 버전 v"+d.v+"이 준비됐어요":d.s==="progress"?"업데이트 내려받는 중 "+d.p+"%":"새 버전 v"+d.v+" 내려받는 중";$("#updB").hidden=d.s!=="ready";if(view==="settings"&&stTab==="app")renderSettings()});$("#updB").onclick=()=>studyon.install()}
 applyUi();
+$("#appFs").onclick=()=>{if(window.studyon&&studyon.fullscreen)studyon.fullscreen();else{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}};
+$("#pMoreBtn").onclick=()=>{const m=$("#pMore");m.hidden=!m.hidden;$("#pMoreBtn").textContent=m.hidden?"더보기 ▾":"접기 ▴"};
 loadWx();
 render();
 renderAuthBar();
