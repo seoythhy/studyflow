@@ -6,11 +6,16 @@
  "main": "main.js",
  "scripts": {
   "start": "electron .",
-  "dist": "electron-builder --win --publish never"
+  "dist": "electron-builder --win --publish never",
+  "android:web": "node scripts/build-web.js"
  },
  "devDependencies": {
   "electron": "^33.0.0",
-  "electron-builder": "^25.0.0"
+  "electron-builder": "^25.0.0",
+  "@capacitor/cli": "^6.0.0",
+  "@capacitor/core": "^6.0.0",
+  "@capacitor/android": "^6.0.0",
+  "@capacitor/app": "^6.0.0"
  },
  "build": {
   "appId": "com.studyon.app",
@@ -26,7 +31,8 @@
    "logo.svg",
    "manifest.webmanifest",
    "sw.js",
-   "terms.html"
+   "terms.html",
+   "android-bridge.js"
   ],
   "win": {
    "target": "nsis",

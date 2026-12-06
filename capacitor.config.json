@@ -1,0 +1,12 @@
+{
+  "appId": "com.studyon.app",
+  "appName": "StudyOn",
+  "webDir": "www",
+  "backgroundColor": "#f5f7fb",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#f5f7fb"
+  }
+}

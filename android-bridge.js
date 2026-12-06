@@ -1,0 +1,116 @@
+/* StudyOn 안드로이드 브리지
+ * 데스크톱 앱(preload.js)의 window.studyon 과 똑같은 모양으로 만들어서
+ * index.html 은 그대로 두고도 업데이트/전체화면이 동작하게 해요.
+ * 안드로이드 앱(Capacitor) 안에서만 켜지고, 웹/윈도우에서는 아무 일도 하지 않아요. */
+(function () {
+  var C = window.Capacitor;
+  if (!C || typeof C.getPlatform !== "function" || C.getPlatform() !== "android") return;
+
+  var REPO = "seoythhy/studyflow"; // package.json 의 build.publish 와 같은 저장소
+  var P = (C.Plugins && C.Plugins.StudyOn) || C.registerPlugin("StudyOn");
+  var listeners = [];
+  var ver = "0.0.0";
+  var pending = null; // 내려받기가 끝난 새 버전 {v}
+  var busy = false;
+  var full = false;
+
+  function emit(d) { listeners.forEach(function (f) { try { f(d); } catch (e) {} }); }
+  function num(s) { return String(s).replace(/^v/i, "").split(".").map(function (x) { return parseInt(x, 10) || 0; }); }
+  function cmp(a, b) {
+    a = num(a); b = num(b);
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var d = (a[i] || 0) - (b[i] || 0);
+      if (d) return d > 0 ? 1 : -1;
+    }
+    return 0;
+  }
+
+  P.getInfo().then(function (i) { ver = i.version || ver; }).catch(function () {});
+  try { P.addListener("progress", function (e) { emit({ s: "progress", p: e.percent }); }); } catch (e) {}
+
+  async function check() {
+    if (busy) return;
+    if (pending) { emit({ s: "ready", v: pending.v }); return; }
+    busy = true;
+    try {
+      emit({ s: "checking" });
+      var r = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      var j = await r.json();
+      var v = String(j.tag_name || "").replace(/^v/i, "");
+      var assets = j.assets || [];
+      var a = assets.find(function (x) { return /^StudyOn-[\d.]+\.apk$/i.test(x.name); }) ||
+              assets.find(function (x) { return /\.apk$/i.test(x.name); });
+      if (!a || !v || cmp(v, ver) <= 0) { emit({ s: "none" }); return; }
+      emit({ s: "downloading", v: v });
+      await P.download({ url: a.browser_download_url });
+      pending = { v: v };
+      emit({ s: "ready", v: v });
+    } catch (e) {
+      var t = String((e && e.message) || e);
+      emit({ s: "error", m: /404|403|Not Found/i.test(t) ? "저장소가 공개(Public)인지, 릴리스에 APK가 있는지 확인해 주세요" : t.slice(0, 80) });
+    } finally {
+      busy = false;
+    }
+  }
+
+  function install() {
+    if (!pending) return;
+    P.install().catch(function (e) {
+      // 처음엔 '이 출처 허용' 설정 화면으로 보내요. 돌아오면 같은 버튼을 다시 보여줘요.
+      emit({ s: "ready", v: pending.v });
+    });
+  }
+
+  function setFull(on) {
+    full = on;
+    P.setImmersive({ on: on }).catch(function () {});
+  }
+
+  window.studyon = {
+    onUpdate: function (cb) { listeners.push(cb); },
+    install: install,
+    check: check,
+    fullscreen: function (on) { setFull(typeof on === "boolean" ? on : !full); },
+    version: function () { return P.getInfo().then(function (i) { ver = i.version || ver; return { v: ver }; }); }
+  };
+
+  // 실행할 때와 6시간마다 새 버전 확인 (데스크톱 앱과 같아요)
+  setTimeout(check, 4000);
+  setInterval(check, 6 * 3600 * 1000);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // 안드로이드 웹뷰에서는 구글 팝업 로그인이 막혀 있어서 숨겨요 (아이디/이메일 로그인은 돼요)
+    var g = document.getElementById("auGoogle");
+    if (g) g.hidden = true, g.style.display = "none";
+
+    // 공부 화면이 열려 있는 동안 화면이 꺼지지 않게
+    var st = document.getElementById("study");
+    if (st && window.MutationObserver) {
+      var was = null;
+      var sync = function () {
+        var open = !st.classList.contains("hidden");
+        if (open === was) return;
+        was = open;
+        P.keepAwake({ on: open }).catch(function () {});
+        if (!open && full) setFull(false);
+      };
+      new MutationObserver(sync).observe(st, { attributes: true, attributeFilter: ["class"] });
+      sync();
+    }
+
+    // 뒤로가기: 약관/공부 화면이 열려 있으면 닫고, 아니면 앱을 내려요(종료하지 않아요)
+    var A = C.Plugins && C.Plugins.App;
+    if (A && A.addListener) {
+      A.addListener("backButton", function () {
+        var tm = document.getElementById("tModal");
+        var stu = document.getElementById("study");
+        if (tm && !tm.hidden) { document.getElementById("tmX").click(); return; }
+        if (stu && !stu.classList.contains("hidden")) { document.getElementById("sClose").click(); return; }
+        if (A.minimizeApp) A.minimizeApp();
+      });
+    }
+  });
+})();
