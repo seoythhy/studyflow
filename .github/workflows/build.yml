@@ -25,7 +25,7 @@ jobs:
         run: npm version 1.2.${{ github.run_number }} --no-git-tag-version --allow-same-version
 
       - name: Build and publish release
-        run: npx electron-builder --win --publish always --config.artifactName="StudyOn-Setup-${version}.${ext}" --config.compression=maximum
+        run: npx electron-builder --win --publish always '--config.artifactName=StudyOn-Setup-${version}.${ext}' --config.compression=maximum
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
