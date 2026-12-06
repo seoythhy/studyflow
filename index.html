@@ -507,6 +507,71 @@ html[data-dark] .tcell.has{background:#262c47;color:#e8ebf7}html[data-dark] .tce
 .dq{margin-top:14px;font-size:13px;color:#eef0ff;font-weight:600;position:relative;z-index:1}
 .wk{display:flex;gap:10px;align-items:flex-end;height:150px;margin-bottom:12px}.wkc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
 .wkc i{width:70%;background:linear-gradient(180deg,var(--primary2),var(--primary));border-radius:8px 8px 4px 4px;min-height:3px}.wkc b{font-size:10px}.wkc span{font-size:11px;color:var(--muted)}
+
+/* ===== 모바일 개편 (폰·작은 태블릿): 아래쪽 탭바 + 더보기 시트 ===== */
+.more-btn{display:none}
+@media(max-width:900px){
+ :root{--radius:18px;--bar:64px}
+ .app{display:block}
+ /* 위쪽: 브랜드 + 계정 */
+ .sidebar{position:sticky;top:0;z-index:20;height:auto;overflow:visible;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+ .brand{padding:0;font-size:18px}
+ .brandmark{width:30px;height:30px;border-radius:10px}
+ .myacct{margin:0;padding:0;background:transparent;border-radius:12px;display:flex;align-items:center;gap:8px;max-width:60%;min-width:0}
+ .myacct:empty{display:none}
+ .myacct span,.myacct small{display:none}
+ .myacct button{margin:0;padding:6px 11px;white-space:nowrap;border-radius:9px}
+ .sidebar-bottom{display:none}
+ /* 아래쪽 탭바 */
+ .nav{position:fixed;left:0;right:0;bottom:0;flex-direction:row;gap:0;overflow:visible;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 26px rgba(28,35,65,.10)}
+ .nav button{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 2px;border-radius:13px;background:transparent;color:var(--muted);text-align:center;white-space:nowrap;font-size:0;font-weight:700}
+ .nav button::before{font-size:21px;line-height:1}
+ .nav button::after{content:attr(data-s);font-size:11px;line-height:1.1}
+ .nav button:hover{background:transparent;color:var(--muted)}
+ .nav button.active,.nav button.on{background:var(--tint);color:var(--ink)}
+ .nav button[data-view=today],.nav button[data-view=all],.nav button[data-view=calendar],.nav button[data-view=notes],.nav .more-btn{display:flex}
+ .nav button[data-view=today]::before{content:"🏠"}
+ .nav button[data-view=all]::before{content:"✅"}
+ .nav button[data-view=subjects]::before{content:"🗂️"}
+ .nav button[data-view=calendar]::before{content:"📅"}
+ .nav button[data-view=timetable]::before{content:"🕘"}
+ .nav button[data-view=grades]::before{content:"📝"}
+ .nav button[data-view=notes]::before{content:"🗒️"}
+ .nav button[data-view=ai]::before{content:"🤖"}
+ .nav button[data-view=search]::before{content:"🔍"}
+ .nav button[data-view=settings]::before{content:"⚙️"}
+ .nav .more-btn::before{content:"☰"}
+ .nav .more-btn::after{content:"더보기"}
+ /* 더보기 시트 */
+ body.moreOpen .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:16px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;animation:navUp .22s ease}
+ body.moreOpen .nav button{display:flex;min-height:66px}
+ body.moreOpen .nav .more-btn::before{content:"✕"}
+ body.moreOpen .nav .more-btn::after{content:"닫기"}
+ body.moreOpen::after{content:"";position:fixed;inset:0;background:rgba(10,14,30,.45);z-index:19}
+ @keyframes navUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+ /* 본문 */
+ .main{padding:14px 14px calc(var(--bar) + 30px + env(safe-area-inset-bottom,0px))}
+ .topbar{margin-bottom:14px}
+ .topbar .eyebrow,.fsb{display:none}
+ h1{font-size:22px}
+ .card{padding:16px;box-shadow:0 6px 20px rgba(28,35,65,.06)}
+ .hero{min-height:0;padding:18px}
+ .hero h2{font-size:21px;margin:6px 0}
+ .hero-actions{flex-wrap:nowrap;gap:10px}
+ .hero-actions button{flex:1;min-height:46px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .grid{gap:16px}
+ .side-stack{gap:16px}
+ .task{padding:12px}
+ input,select,textarea{font-size:16px}
+ .add{flex-wrap:wrap}
+ .add input{flex:1 1 100%;min-width:100%}
+ .add select{flex:1;min-width:0}
+ .add button{min-height:44px;padding:0 24px}
+ #extra{overflow-x:auto}
+ .upd{left:12px;right:12px;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom,0px));justify-content:space-between}
+}
+@media(min-width:561px) and (max-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a5cdd">
@@ -1643,6 +1708,20 @@ renderAuthBar();
 showAuth();fbInit();
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");
+</script>
+<script>
+/* 모바일 탭바: 자주 쓰는 4개 + 더보기 */
+(function(){
+ var nav=document.querySelector(".nav");if(!nav)return;
+ var S={today:"오늘",all:"할 일",subjects:"과목",calendar:"달력",timetable:"시간표",grades:"내신",notes:"메모",ai:"AI 코치",search:"검색",settings:"설정"},MAIN=["today","all","calendar","notes"],B=document.body;
+ nav.querySelectorAll("button[data-view]").forEach(function(b){b.setAttribute("data-s",S[b.dataset.view]||b.textContent)});
+ var more=document.createElement("button");more.type="button";more.className="more-btn";more.setAttribute("aria-label","더보기");nav.appendChild(more);
+ function sync(){var a=nav.querySelector("button.active");more.classList.toggle("on",!!a&&MAIN.indexOf(a.dataset.view)<0)}
+ more.onclick=function(){B.classList.toggle("moreOpen")};
+ nav.addEventListener("click",function(e){var b=e.target.closest("button[data-view]");if(b){B.classList.remove("moreOpen");sync();window.scrollTo(0,0)}});
+ document.addEventListener("click",function(e){if(B.classList.contains("moreOpen")&&!e.target.closest(".nav"))B.classList.remove("moreOpen")});
+ sync();
+})();
 </script>
 </body>
 </html>
