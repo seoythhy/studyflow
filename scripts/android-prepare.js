@@ -47,3 +47,13 @@ if (!m.includes(".fileprovider")) fail("매니페스트에 FileProvider 가 없�
 fs.writeFileSync(mp, m);
 
 console.log("✓ android 설정 완료 — v" + V + " (versionCode " + CODE + ")");
+
+// 4) 구글 로그인 플러그인 요구사항 (minSdk 23, Google 의존성 포함)
+const vp = path.join(root, "android", "variables.gradle");
+if (fs.existsSync(vp)) {
+  let v = fs.readFileSync(vp, "utf8");
+  v = v.replace(/minSdkVersion\s*=\s*\d+/, "minSdkVersion = 23");
+  if (!v.includes("rgcfaIncludeGoogle")) v = v.replace(/ext\s*\{/, "ext {\n    rgcfaIncludeGoogle = true");
+  fs.writeFileSync(vp, v);
+  console.log("✓ variables.gradle 수정 (minSdk 23, 구글 로그인)");
+}
