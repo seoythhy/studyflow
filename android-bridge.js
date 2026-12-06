@@ -8,6 +8,8 @@
 
   var REPO = "seoythhy/studyflow"; // package.json 의 build.publish 와 같은 저장소
   var P = (C.Plugins && C.Plugins.StudyOn) || C.registerPlugin("StudyOn");
+  var FA = null; try { FA = C.registerPlugin("FirebaseAuthentication"); } catch (e) {}
+  var canG = !!(C.isPluginAvailable && C.isPluginAvailable("FirebaseAuthentication"));
   var listeners = [];
   var ver = "0.0.0";
   var pending = null; // 내려받기가 끝난 새 버전 {v}
@@ -74,6 +76,13 @@
     install: install,
     check: check,
     fullscreen: function (on) { setFull(typeof on === "boolean" ? on : !full); },
+    canGoogle: canG,
+    googleSignIn: async function () {
+      var r = await FA.signInWithGoogle({ skipNativeAuth: true });
+      var t = r && r.credential && r.credential.idToken;
+      if (!t) throw new Error("구글 로그인 정보를 받지 못했어요");
+      return t;
+    },
     version: function () { return P.getInfo().then(function (i) { ver = i.version || ver; return { v: ver }; }); }
   };
 
@@ -82,9 +91,9 @@
   setInterval(check, 6 * 3600 * 1000);
 
   document.addEventListener("DOMContentLoaded", function () {
-    // 안드로이드 웹뷰에서는 구글 팝업 로그인이 막혀 있어서 숨겨요 (아이디/이메일 로그인은 돼요)
+    // 구글 로그인은 네이티브 플러그인이 있을 때만 보여요 (없으면 숨겨요)
     var g = document.getElementById("auGoogle");
-    if (g) g.hidden = true, g.style.display = "none";
+    if (g && !canG) g.hidden = true, g.style.display = "none";
 
     // 공부 화면이 열려 있는 동안 화면이 꺼지지 않게
     var st = document.getElementById("study");
