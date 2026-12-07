@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "studyflow": {
+      ".read": "auth.token.email === 'dohyun1.kr@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth.token.email === 'dohyun1.kr@gmail.com' && auth.token.email_verified === true",
+      "$uid": {
+        ".read": "auth.uid === $uid",
+        ".write": "auth.uid === $uid"
+      }
+    },
+    "nicknames": {
+      "$n": {
+        ".read": true,
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)"
+      }
+    },
+    "emails": {
+      "$h": {
+        ".read": true,
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)"
+      }
+    }
+  }
+}

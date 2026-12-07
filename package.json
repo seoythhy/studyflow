@@ -15,8 +15,7 @@
   "@capacitor/cli": "^6.0.0",
   "@capacitor/core": "^6.0.0",
   "@capacitor/android": "^6.0.0",
-  "@capacitor/app": "^6.0.0",
-  "@capgo/capacitor-updater": "^6.0.0"
+  "@capacitor/app": "^6.0.0"
  },
  "build": {
   "appId": "com.studyon.app",
@@ -63,6 +62,8 @@
   ]
  },
  "dependencies": {
-  "electron-updater": "^6.3.0"
+  "electron-updater": "^6.3.0",
+  "@capacitor-firebase/authentication": "^6.2.0",
+  "firebase": "^10.12.0"
  }
 }
