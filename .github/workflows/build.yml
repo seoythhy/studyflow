@@ -64,10 +64,21 @@ jobs:
           fi
 
       - run: npm install
+      - name: Google login (optional)
+        run: |
+          if [ -f google-services.json ]; then
+            echo "HAS_GS=1" >> "$GITHUB_ENV"
+          else
+            echo "google-services.json 이 없어서 앱의 구글 로그인은 빼고 만들어요."
+            npm uninstall @capacitor-firebase/authentication
+          fi
       - name: Collect web files
         run: node scripts/build-web.js
       - name: Create Android project
         run: npx cap add android
+      - name: Add Firebase Android config
+        if: env.HAS_GS == '1'
+        run: cp google-services.json android/app/google-services.json
       - name: Apply StudyOn settings
         run: node scripts/android-prepare.js
       - name: Sync
@@ -97,19 +108,10 @@ jobs:
           cp "dist/StudyOn-$APP_VERSION.apk" dist/StudyOn.apk
           rm -f "$RUNNER_TEMP/studyon.keystore"
 
-      - name: Build OTA web bundle
-        run: |
-          REV=$(grep -oP 'NATIVE_REV = \K[0-9]+' android-bridge.js)
-          [ -n "$REV" ] || { echo "::error::android-bridge.js 에서 NATIVE_REV 를 못 찾았어요"; exit 1; }
-          (cd www && zip -qr "../dist/StudyOn-web-$APP_VERSION-r$REV.zip" .)
-          ls -la dist
-
-      - name: Upload APK and OTA bundle to the release
-        run: gh release upload "v$APP_VERSION" "dist/StudyOn-$APP_VERSION.apk" dist/StudyOn.apk dist/StudyOn-web-*.zip --clobber
+      - name: Upload APK to the release
+        run: gh release upload "v$APP_VERSION" "dist/StudyOn-$APP_VERSION.apk" dist/StudyOn.apk --clobber
 
       - uses: actions/upload-artifact@v4
         with:
           name: StudyOn-Android
-          path: |
-            dist/StudyOn-*.apk
-            dist/StudyOn-web-*.zip
+          path: dist/StudyOn-*.apk
