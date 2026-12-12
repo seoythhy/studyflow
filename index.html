@@ -557,6 +557,29 @@ html[data-dark] .tcell.has{background:#262c47;color:#e8ebf7}html[data-dark] .tce
 }
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.grid>*,.main,.side-stack{min-width:0}.main{max-width:100vw}body{overflow-x:hidden}}
 .msh-acct{color:var(--primary)}.msh-acct.out{color:var(--danger)}
+.mfabadd{display:none!important}.qadd{display:none}.msh-l{font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 -4px}.msh-more{width:100%;margin-top:8px;padding:12px;background:none;color:var(--primary);font-weight:800}
+.msum{margin-top:12px;position:relative;z-index:1}.mpb{height:8px;border-radius:8px;background:rgba(255,255,255,.28);overflow:hidden}.mpb i{display:block;height:100%;background:#fff;border-radius:8px;transition:width .25s}
+.mps{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#eef0ff}.mps b{font-size:14px;color:#fff}
+.task.swr{background:color-mix(in srgb,#22c55e 18%,var(--surface))}.task.swl{background:color-mix(in srgb,#ef4444 16%,var(--surface))}
+@media(max-width:900px){
+ :root{--bar:64px}
+ .topbar .eyebrow{display:none}.topbar{margin-bottom:10px}.topbar h1{font-size:22px;margin:0}
+ .hero{padding:16px 16px 14px}.hero h2{font-size:20px;margin:4px 0 2px}#heroText{font-size:13px}.hero:after{display:none}
+ .hero .stats,#clearDone{display:none}.hero-actions{margin-top:12px}.hero-actions button{min-height:46px}
+ .card:has(#subjects){background:transparent;box-shadow:none;border:0;padding:0}.card:has(#subjects) .section-head{display:none}
+ .card:has(#taskList){padding:4px 14px;border:1px solid var(--line);box-shadow:none}.card:has(#taskList) .section-head{margin:10px 0 4px}.card:has(#taskList) .section-head h3{font-size:15px}
+ .card:has(#ring),.card:has(#streak),.card:has(#memo){display:none}
+ .card{box-shadow:none;border:1px solid var(--line)}.grid,#extra{animation:none}
+ .task{border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:13px 2px;min-height:58px;touch-action:pan-y;box-shadow:none;transition:transform .15s,background .15s}
+ .task:last-child{border-bottom:0}.task:hover{transform:none;box-shadow:none}
+ .mbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
+ .qadd{display:flex;position:fixed;left:12px;right:12px;bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 8px);z-index:24;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 6px 22px rgba(20,28,60,.14)}
+ .qadd[hidden]{display:none}
+ .qsub{flex:none;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 12px;border-radius:999px;background:var(--tint);color:var(--ink);font-weight:800;font-size:12px}
+ .qadd input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:16px;color:var(--text);padding:6px 4px}
+ .qgo{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2))}.qgo svg{width:22px;height:22px}
+ .main{padding-bottom:calc(var(--bar) + 110px)}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a5cdd">
@@ -1732,12 +1755,12 @@ function buildMobile(){
  const sh=document.createElement("div");sh.className="msheet";sh.id="msheet";sh.hidden=true;
  sh.innerHTML=`<div class="msh-bg"></div><div class="msh-card"><div class="msh-grip"></div><div class="msh-grid">${[["timetable","시간표","table"],["subjects","과목별 관리","layers"],["grades","내신 기록","award"],["notes","메모장","file"],["ai","AI 코치","spark"],["search","검색","search"],["settings","설정","sliders"]].map(([v,l,i])=>`<button data-v="${v}"><span class="mi">${mic(i)}</span><span>${l}</span></button>`).join("")}</div><button class="msh-acct" id="mshAcct"></button></div>`;
  document.body.appendChild(sh);
- bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="study"){sh.hidden=true;openStudy()}else if(m==="more")sh.hidden=!sh.hidden;else{sh.hidden=true;goView(m)}});
+ bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="study"){sh.hidden=true;openQuickStart()}else if(m==="more")sh.hidden=!sh.hidden;else{sh.hidden=true;goView(m)}});
  sh.querySelector(".msh-bg").onclick=()=>{sh.hidden=true};
  sh.querySelectorAll(".msh-grid button").forEach(b=>b.onclick=()=>{sh.hidden=true;goView(b.dataset.v)});
  $("#mshAcct").onclick=()=>{sh.hidden=true;fbUser?logout():showAuth()};
 }
-function syncMobile(){const b=$("#mbar");if(!b)return;b.querySelectorAll("button").forEach(x=>{const m=x.dataset.m;x.classList.toggle("on",m===view||(m==="more"&&MORE_V.includes(view)))});const a=$("#mshAcct");if(a){a.textContent=fbUser?"로그아웃":"로그인";a.classList.toggle("out",!!fbUser)}const f=$("#mFab");if(f)f.hidden=!(view==="today"||view==="all")}
+function syncMobile(){const b=$("#mbar");if(!b)return;b.querySelectorAll("button").forEach(x=>{const m=x.dataset.m;x.classList.toggle("on",m===view||(m==="more"&&MORE_V.includes(view)))});const a=$("#mshAcct");if(a){a.textContent=fbUser?"로그아웃":"로그인";a.classList.toggle("out",!!fbUser)}const q=$("#qAdd");if(q){q.hidden=!(view==="today"||view==="all");if(window.qRefresh)qRefresh()}mSum()}
 buildMobile();
 
 MIC.plus='<path d="M12 5v14M5 12h14"/>';
@@ -1753,6 +1776,44 @@ function buildAddSheet(){
  fab.onclick=open;sh.querySelector(".msh-bg").onclick=close;$("#mAdd").onclick=add;$("#mTaskIn").onkeydown=e=>{if(e.key==="Enter")add()};
 }
 buildAddSheet();
+
+/* ===== 모바일 v2: 빠른 추가 · 스와이프 · 원탭 공부 시작 ===== */
+const isMob=()=>matchMedia("(max-width:900px)").matches;
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+function mSum(){
+ const h=document.querySelector(".hero");if(!h)return;let e=$("#mSum");if(!e){e=document.createElement("div");e.id="mSum";e.className="msum";h.appendChild(e)}
+ const t=state.tasks,d=t.filter(x=>x.done).length,pc=t.length?Math.round(d/t.length*100):0,m=Math.floor((state.study[dateKey()]||0)/60);
+ e.innerHTML=`<div class="mpb"><i style="width:${pc}%"></i></div><div class="mps"><span><b>${d}</b>/${t.length} 완료</span><span>오늘 <b>${fmtMin(m*60)}</b></span><span><b>${pc}%</b></span></div>`;
+}
+function buildQuick(){
+ const d=document.createElement("div");d.className="qadd";d.id="qAdd";d.hidden=true;
+ d.innerHTML=`<button class="qsub" id="qSub" type="button"></button><input id="qIn" placeholder="할 일을 입력하세요" enterkeyhint="done" autocomplete="off"><button class="qgo" id="qGo" type="button" aria-label="추가">${mic("plus")}</button>`;
+ document.body.appendChild(d);let qs=null;
+ const subj=()=>{if(filter!=="전체"&&state.subjects.includes(filter))return filter;if(qs&&state.subjects.includes(qs))return qs;return state.subjects[0]};
+ window.qRefresh=()=>{$("#qSub").textContent=subj()};
+ $("#qSub").onclick=()=>{const i=state.subjects.indexOf(subj());qs=state.subjects[(i+1)%state.subjects.length];if(filter!=="전체")filter=qs;vib(8);render()};
+ const add=()=>{const t=$("#qIn").value.trim();if(!t)return;state.tasks.push({id:Date.now(),title:t,subject:subj(),done:false});$("#qIn").value="";vib(10);render()};
+ $("#qGo").onclick=add;$("#qIn").onkeydown=e=>{if(e.key==="Enter")add()};
+}
+buildQuick();
+/* 스와이프: → 완료 / ← 삭제 */
+{let st=null;const rid=r=>{const b=r.querySelector(".check"),a=r.getAttribute("onclick")||(b&&b.getAttribute("onclick")),m=a&&a.match(/toggleTask\((\d+)\)/);return m?+m[1]:null};
+ document.addEventListener("touchstart",e=>{if(!isMob())return;const r=e.target.closest&&e.target.closest(".task");if(!r||!r.querySelector(".check")||e.target.closest("button.delete")){st=null;return}const t=e.touches[0];st={r,x:t.clientX,y:t.clientY,dx:0,lock:false}},{passive:true});
+ document.addEventListener("touchmove",e=>{if(!st)return;const t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;if(!st.lock){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)>10)st.lock=true}if(st.lock){st.dx=dx;st.r.style.transform=`translateX(${Math.max(-140,Math.min(140,dx))}px)`;st.r.classList.toggle("swr",dx>0);st.r.classList.toggle("swl",dx<0)}},{passive:true});
+ document.addEventListener("touchend",()=>{if(!st)return;const {r,dx}=st;st=null;r.style.transform="";r.classList.remove("swr","swl");const id=rid(r);if(id==null)return;if(dx>90){vib(12);toggleTask(id)}else if(dx<-90){vib(20);deleteTask(id)}},{passive:true})}
+/* 원탭 공부 시작 */
+function openQuickStart(){
+ let sh=$("#qsSheet");if(!sh){sh=document.createElement("div");sh.className="msheet";sh.id="qsSheet";document.body.appendChild(sh)}
+ let f=state.plan.f||25,b=state.plan.b||5,sub=state.plan.subject||state.subjects[0];const P=[[25,5],[50,10],[90,15]];
+ const draw=()=>{sh.innerHTML=`<div class="msh-bg"></div><div class="msh-card"><div class="msh-grip"></div><h3 class="msh-t">공부 시작</h3><div class="msh-l">시간</div><div class="msh-chips">${P.map(([x,y])=>`<button type="button" class="chip ${x===f&&y===b?"on":""}" data-p="${x}-${y}">${x}분 · 휴식 ${y}분</button>`).join("")}</div><div class="msh-l">과목</div><div class="msh-chips">${state.subjects.map(s=>`<button type="button" class="chip ${s===sub?"on":""}" data-s="${eh(s)}">${eh(s)}</button>`).join("")}</div><button class="msh-go" id="qsGo">바로 시작</button><button class="msh-more" id="qsMore">자세히 설정</button></div>`;
+  sh.querySelector(".msh-bg").onclick=()=>{sh.hidden=true};
+  sh.querySelectorAll("[data-p]").forEach(c=>c.onclick=()=>{const a=c.dataset.p.split("-").map(Number);f=a[0];b=a[1];vib(6);draw()});
+  sh.querySelectorAll("[data-s]").forEach(c=>c.onclick=()=>{sub=c.dataset.s;vib(6);draw()});
+  $("#qsGo").onclick=()=>{sh.hidden=true;openStudy();$("#pF").value=f;$("#pB").value=b;$("#pSub").value=sub;$("#pGo").click()};
+  $("#qsMore").onclick=()=>{sh.hidden=true;openStudy()}};
+ draw();sh.hidden=false;
+}
+{const o=$("#focusBtn");if(o){const prev=o.onclick;o.onclick=()=>isMob()?openQuickStart():prev()}}
 
 $("#appFs").onclick=()=>{if(window.studyon&&studyon.fullscreen)studyon.fullscreen();else{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}};
 $("#pMoreBtn").onclick=()=>{const m=$("#pMore");m.hidden=!m.hidden;$("#pMoreBtn").textContent=m.hidden?"더보기 ▾":"접기 ▴"};
